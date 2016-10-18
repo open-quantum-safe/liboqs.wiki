@@ -11,7 +11,9 @@ Public functions are functions which are intended to be used by calling applicat
 
 Private functions that still have global scope are functions which might be meaningful on their own, and could be useful to another research, but are not generally intended to be used by calling applications/libraries.  They might be tested independently by a test hardness.  Private functions with global scope start with lower-case letters and are of the form `oqs_rand_<algid>_<name>` or `oqs_kex_<problem>_<algid>_<name>`.  For example, `oqs_kex_rlwe_bcns15_crossround2 `.
 
-Private functions that do not have global scope can be named in any way.  However, they must be declared `static` to avoid polluting the global namespace.
+Private functions that do not have global scope can be named in any way.  However, they must be declared `static` to avoid polluting the global namespace.  You can check to make sure you haven't missed any such functions by ensuring the following command gives empty output:
+
+    nm -g liboqs.a | grep ' T ' | grep -v -i ' T _OQS'
 
 ## Compilation and warnings
 
