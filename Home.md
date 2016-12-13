@@ -1,3 +1,5 @@
+Read more about the Open Quantum Safe project on the project website at [https://openquantumsafe.org/](https://openquantumsafe.org/).
+
 ## Wiki contents
 
 - [Code analysis](https://github.com/open-quantum-safe/liboqs/wiki/Code-analysis)
