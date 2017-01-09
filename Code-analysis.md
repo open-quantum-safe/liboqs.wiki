@@ -10,7 +10,7 @@ scan-build make
 
 ## Valgrind
 
-Valgrind should be run against `test_kex` periodically to check for memory errors. It should return no errors when run as shown:
+Valgrind should be run against `test_kex` periodically to check for memory errors. It should return no errors when run as shown below (i.e. is should say: `All heap blocks were freed -- no leaks are possible`).
 
 ~~~
 valgrind --leak-check=full ./test_kex
