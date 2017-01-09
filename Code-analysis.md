@@ -6,3 +6,14 @@ We occasionally run Clang's static analyzer scan-build ([http://clang-analyzer.l
 make clean
 scan-build make
 ~~~
+
+
+## Valgrind
+
+Valgrind should be run against `test_kex` periodically to check for memory errors. It should return no errors when run as shown:
+
+~~~
+valgrind --leak-check=full ./test_kex
+~~~
+
+If any errors are found the output of Valgrind can be used to find and fix them. The easiest way to do this is to recompile without optimizations (`-O0`) and with debugging symbols (`-g`) and run again. With these options set Valgrind should be able to locate errors by file and line number,
