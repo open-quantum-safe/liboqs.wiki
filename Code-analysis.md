@@ -16,4 +16,4 @@ Valgrind should be run against `test_kex` periodically to check for memory error
 valgrind --leak-check=full ./test_kex
 ~~~
 
-If any errors are found the output of Valgrind can be used to find and fix them. The easiest way to do this is to recompile without optimizations (`-O0`) and with debugging symbols (`-g`) and run again. With these options set Valgrind should be able to locate errors by file and line number,
+If any errors are found the output of Valgrind can be used to find and fix them. The easiest way to do this is to recompile without optimizations (`-O0`) and with debugging symbols turned on (`-g`) then run Valgrind again. With these options set Valgrind should be able to locate errors by file and line number,
