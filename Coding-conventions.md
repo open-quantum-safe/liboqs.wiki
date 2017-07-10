@@ -13,7 +13,7 @@ Private functions that still have global scope are functions which might be mean
 
 Private functions that do not have global scope can be named in any way.  However, they must be declared `static` to avoid polluting the global namespace.  You can check to make sure you haven't missed any such functions by ensuring the following command gives empty output:
 
-    nm -g liboqs.a | grep ' T ' | grep -v -i ' T _OQS'
+    nm -g liboqs.a | grep ' T ' | grep -E -v -i ' T [_]?[OQS|ntru]'
 
 ## Compilation and warnings
 
@@ -23,7 +23,17 @@ Code will be compiled using `-std=gnu11`. The code should compile cleanly—with
 
 ## Formatting
 
-Source code should be formatted using the `make prettyprint` target before committing.
+Source code should be formatted using the `make prettyprint` target before committing.  We use clang-format for consistent formatting.  However, there are inconsistencies between versions of clang-format, so we have currently fixed our version of clang-format to version 3.9  
+
+To install and use clang-format 3.9 on Ubuntu:
+
+- Try `sudo apt install clang-format-3.9`
+- If that doesn't work, try following the commands in our script [.travis/install-clang-format.sh](https://github.com/open-quantum-safe/liboqs/blob/master/.travis/install-clang-format-linux.sh)
+
+To install and use clang-format 3.9 on macOS using brew:
+
+- `brew unlink clang-format`
+- `brew install https://raw.githubusercontent.com/Homebrew/homebrew-core/0c4314c499576b28e4c082b591228a8f940954c0/Formula/clang-format.rb`
 
 ## Documentation
 
