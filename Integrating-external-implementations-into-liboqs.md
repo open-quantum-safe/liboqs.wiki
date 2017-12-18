@@ -1,57 +1,23 @@
-Our goal for integrating new external implementations into liboqs is to not modify the original external implementation, instead we want to apply patches to the original code such the patched code satisfies all the source code requirements in liboqs and builds without warnings.
-
 All key exchange algorithms in liboqs are accessed through a common API described under `src/kex.h`. Concrete key exchange implementations are called from a wrapper, `src/kex.c`. Concrete key exchange implementations implement the API under `src/kex.h`.  Public interface methods start with a prefix `OQS_KEX_`.
 
 If a method is not exposed publicly then it should be declared static or else global namespace
 pollution error will be flagged causing the build to fail.  See [Coding conventions](https://github.com/open-quantum-safe/liboqs/wiki/Coding-conventions) for more information on our coding style and conventions.
 
-It is recommended that `.travis-tests.sh` is run before pushing with the concerned algorithm enabled.  This will run most of the tests used by our continuous integration system and help detect possible flaws before pushing.
+In order to ease the process of integrating external contributions without affecting the original source code, we have adopted a patch-based approach. In this approach we create a patch using git diff. First the original code is checked in, then the code is updated until all the tests on running .travis-tests.sh pass.
+This means the updated code satisfies all the rules to be integrated into liboqs. A patch file is then created by taking the difference between the latest original checked in code and the locally updated code. Once the patch file has been created the local updates can be reverted.    
 
-To add a new implementation to liboqs, follow the procedure below.  You can see an example in the `patches/kex_rlwe_newhope_avx2` subdirectory.
-	
-Non-patch related changes for integration
------------------------------------------
-
-`configure.ac` and `Makefile.am` at the top level have to be updated to include the new algorithm.
-Please consult those files to see how new algorithms are integrated.
-
-`.travis/style-check.sh` needs to updated to skip checking the style of the original code.  Please consult the file for an example.
-
-Creation of patch
------------------
-
-### 1. Add original source code
-
-Check in the original source code in an appropriately named directory under `src`.  
-
-### 2. Create patches
-
-Make all the changes required to create at least two patches:
-
-- patch0.patch contains Makefile.am
-- patch1.patch contains all the changes to be applied during building such that all the tests under .travis directory pass.
-
+Newly created patch file, e.g. patch0.patch, should be placed under its own folder under patches/ directory.
 All the patches for external key exchange algorithms reside under: `patches/{key exchange algorithm name}`.
+For e.g. if the patch was created for avx2 for newhope then following naming convention can be used for the subfolder under patches directory:
+ 
+kex_rlwe_newhope_avx2/patch0.patch
 
-The patches are named serially:
+Update `configure.ac`, top level `Makefile.am`, `.travis.yml` and `.travis-tests.sh` to include the new algorithm in the build and process. `.travis/style-check.sh` needs to updated to skip checking the style of the original code.
 
-	patch0.patch
-	patch1.patch
-	...
+Update `kex.h`, `kex.c` and `test_kex.c` for the algorithm to included for testing.
 
-`patches/apply-patch.sh` script applies the patches.
+A good way to get an idea of how to do the above will be to take a look at an existing integration for e.g.
+kex_rlwe_newhope_avx2.
 
-The reason to have `Makefile.am` as a separate patch, i.e. `patch0.patch`, is that this patch has to be applied whether the algorithm is enabled or not. autoconf-based builds require the presence of `Makefile.am` to generate `Makefile`; whether `Makefile` gets called or not depends on whether the algorithm is enabled or not.
-
-### 3. Add to build system
-
-Update `configure.ac` and `Makefile.am` to add an option for enabling your newly added algorithm.
-
-### 4. Update continuous integration system
-
-`.travis.yml` and `.travis-tests.sh` need to be updated to build the newly added algorithm in the Travis continuous integration system.  In `.travis.yml`, add your algorithm to at least one of the build configurations using an environment variable.  In `.travis-tests.sh`, you will need to add a block of code that translates that environment variable into the appropriate `./configure` argument.
-
-Cleanup after patch application
--------------------------------
-
-`cleanup-patch.sh` reverts the patched implementation to its original state before the application of the patch.
+`patches/apply-patch.sh` script applies the patches during the build.
+`cleanup-patch.sh` reverts the changes bringing the branch back to what it was before the application of the patch.
