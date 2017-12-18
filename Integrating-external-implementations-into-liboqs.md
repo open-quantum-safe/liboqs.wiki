@@ -1,6 +1,6 @@
-Our goal for integrating new external implementations into liboqs is to not modify the original external implementation: instead we want to apply patches to the original code such the patched code satisfies all the source code requirements in liboqs and builds without warnings.
+Our goal for integrating new external implementations into liboqs is to not modify the original external implementation, instead we want to apply patches to the original code such the patched code satisfies all the source code requirements in liboqs and builds without warnings.
 
-All key exchange algorithms in liboqs are accessed through a common API described under `src/kex.h`. Concrete key exchange implementations are called from a wrapper, `src/kex.c`, implementing the API. Concrete key exchange implementations implement the API under `src/kex.h`.  Public interface methods start with a prefix `OQS_KEX_`.
+All key exchange algorithms in liboqs are accessed through a common API described under `src/kex.h`. Concrete key exchange implementations are called from a wrapper, `src/kex.c`. Concrete key exchange implementations implement the API under `src/kex.h`.  Public interface methods start with a prefix `OQS_KEX_`.
 
 If a method is not exposed publicly then it should be declared static or else global namespace
 pollution error will be flagged causing the build to fail.  See [Coding conventions](https://github.com/open-quantum-safe/liboqs/wiki/Coding-conventions) for more information on our coding style and conventions.
