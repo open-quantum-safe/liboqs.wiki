@@ -8,6 +8,7 @@
 
 #include <oqs/kex.h>
 
+/* Helper macro for displaying hexadecimal strings */
 #define PRINT_HEX_STRING(label, str, len)                        \
     {                                                            \
         printf("%-20s (%4zu bytes):  ", (label), (size_t)(len)); \
