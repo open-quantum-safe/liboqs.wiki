@@ -145,7 +145,7 @@ int main(void)
     if (alice_key_len != bob_key_len)
     {
         fprintf(stderr, "ERROR: Alice's session key and Bob's session keys "
-                        "have different lengths (%zu vs %zu)\n",
+                "have different lengths (%zu vs %zu)\n",
                 alice_key_len, bob_key_len);
         cleanup(alice_msg, alice_msg_len,
                 alice_key, alice_key_len,
