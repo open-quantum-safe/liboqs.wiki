@@ -1,14 +1,14 @@
 Below is a minimal example of a Diffie-Hellman post-quantum key exchange method implemented in `libOQS`. 
-It assumes that `libOQS` is installed in `$HOME/liboqs`. In a POSIX environment, compile with
-
-    gcc -O2 -Wall -Wextra -I$HOME/liboqs/include -L$HOME/liboqs/ minimal_oqs.c -ominimal_oqs -loqs
-
+It assumes that `libOQS` is installed in `$HOME/liboqs`. 
 ```C
 /* 
  * minimal_oqs.c 
  *
  * Minimal example of a Diffie-Hellman post-quantum key exchange method
- * implemented in libOQS 
+ * implemented in libOQS. In a POSIX environment, compile with
+ *
+ * gcc -O2 -Wall -Wextra -I$HOME/liboqs/include -L$HOME/liboqs/ minimal_oqs.c -ominimal_oqs -loqs
+ *
 */
 
 #include <stdio.h>
