@@ -1,18 +1,18 @@
 Below is a minimal example of a Diffie-Hellman post-quantum key exchange method implemented in **liboqs**. 
 ```C
-/* 
- * minimal_oqs.c 
+/*
+ * minimal_oqs.c
  *
  * Minimal example of a Diffie-Hellman post-quantum key exchange method
- * implemented in liboqs. 
+ * implemented in liboqs.
  *
 */
-
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
 
 #include <oqs/kex.h>
+#include <../src/common/common.h>
 
 /* Helper macro for displaying hexadecimal strings */
 #define PRINT_HEX_STRING(label, str, len)                        \
@@ -25,8 +25,10 @@ Below is a minimal example of a Diffie-Hellman post-quantum key exchange method 
     }
 
 /* Cleaning up memory etc */
-void cleanup(uint8_t* alice_msg, uint8_t* alice_key,
-             uint8_t* bob_msg, uint8_t* bob_key,
+void cleanup(uint8_t* alice_msg, size_t alice_msg_len,
+             uint8_t* alice_key, size_t alice_key_len,
+             uint8_t* bob_msg, size_t bob_msg_len,
+             uint8_t* bob_key, size_t bob_key_len,
              OQS_KEX* kex, void* alice_priv);
 
 int main(void)
@@ -36,12 +38,12 @@ int main(void)
     uint8_t* alice_msg = NULL;  // Alice's message
     size_t alice_msg_len = 0;   // Alice's message length
     uint8_t* alice_key = NULL;  // Alice's final key
-    size_t alice_key_len;       // Alice's final key length
+    size_t alice_key_len = 0;   // Alice's final key length
 
     uint8_t* bob_msg = NULL;    // Bob's message
     size_t bob_msg_len = 0;     // Bob's message length
     uint8_t* bob_key = NULL;    // Bob's final key
-    size_t bob_key_len;         // Bob's final key length
+    size_t bob_key_len = 0;     // Bob's final key length
 
     /* Setup the key exchange protocol */
     enum OQS_KEX_alg_name alg_name = OQS_KEX_alg_lwe_frodo;     // Alg. name
@@ -56,7 +58,11 @@ int main(void)
     if (rnd == NULL)
     {
         fprintf(stderr, "ERROR setting up the randomness source!\n");
-        cleanup(alice_msg, alice_key, bob_msg, bob_key, kex, alice_priv);
+        cleanup(alice_msg, alice_msg_len,
+                alice_key, alice_key_len,
+                bob_msg, bob_msg_len,
+                bob_key, bob_key_len,
+                kex, alice_priv);
 
         return EXIT_FAILURE;
     }
@@ -68,7 +74,11 @@ int main(void)
     if (kex == NULL)
     {
         fprintf(stderr, "new_method failed\n");
-        cleanup(alice_msg, alice_key, bob_msg, bob_key, kex, alice_priv);
+        cleanup(alice_msg, alice_msg_len,
+                alice_key, alice_key_len,
+                bob_msg, bob_msg_len,
+                bob_key, bob_key_len,
+                kex, alice_priv);
 
         return EXIT_FAILURE;
     }
@@ -83,7 +93,11 @@ int main(void)
     if (success != 1)
     {
         fprintf(stderr, "OQS_KEX_alice_0 failed\n");
-        cleanup(alice_msg, alice_key, bob_msg, bob_key, kex, alice_priv);
+        cleanup(alice_msg, alice_msg_len,
+                alice_key, alice_key_len,
+                bob_msg, bob_msg_len,
+                bob_key, bob_key_len,
+                kex, alice_priv);
 
         return EXIT_FAILURE;
     }
@@ -97,7 +111,11 @@ int main(void)
     if (success != 1)
     {
         fprintf(stderr, "OQS_KEX_bob failed\n");
-        cleanup(alice_msg, alice_key, bob_msg, bob_key, kex, alice_priv);
+        cleanup(alice_msg, alice_msg_len,
+                alice_key, alice_key_len,
+                bob_msg, bob_msg_len,
+                bob_key, bob_key_len,
+                kex, alice_priv);
 
         return EXIT_FAILURE;
     }
@@ -112,7 +130,11 @@ int main(void)
     if (success != 1)
     {
         fprintf(stderr, "OQS_KEX_alice_1 failed\n");
-        cleanup(alice_msg, alice_key, bob_msg, bob_key, kex, alice_priv);
+        cleanup(alice_msg, alice_msg_len,
+                alice_key, alice_key_len,
+                bob_msg, bob_msg_len,
+                bob_key, bob_key_len,
+                kex, alice_priv);
 
         return EXIT_FAILURE;
     }
@@ -125,7 +147,11 @@ int main(void)
         fprintf(stderr, "ERROR: Alice's session key and Bob's session keys "
                         "have different lengths (%zu vs %zu)\n",
                 alice_key_len, bob_key_len);
-        cleanup(alice_msg, alice_key, bob_msg, bob_key, kex, alice_priv);
+        cleanup(alice_msg, alice_msg_len,
+                alice_key, alice_key_len,
+                bob_msg, bob_msg_len,
+                bob_key, bob_key_len,
+                kex, alice_priv);
 
         return EXIT_FAILURE;
     }
@@ -138,33 +164,46 @@ int main(void)
                 "key are not equal\n");
         PRINT_HEX_STRING("Alice session key", alice_key, alice_key_len)
         PRINT_HEX_STRING("Bob session key", bob_key, bob_key_len)
-        cleanup(alice_msg, alice_key, bob_msg, bob_key, kex, alice_priv);
+        cleanup(alice_msg, alice_msg_len,
+                alice_key, alice_key_len,
+                bob_msg, bob_msg_len,
+                bob_key, bob_key_len,
+                kex, alice_priv);
 
         return EXIT_FAILURE;
     }
 
-    /* Success */
+    /* Success and clean-up */
     printf("Alice and Bob's session keys match.\n\n\n");
-    cleanup(alice_msg, alice_key, bob_msg, bob_key, kex, alice_priv);
+    cleanup(alice_msg, alice_msg_len,
+            alice_key, alice_key_len,
+            bob_msg, bob_msg_len,
+            bob_key, bob_key_len,
+            kex, alice_priv);
 
     return EXIT_SUCCESS;
 }
 
-void cleanup(uint8_t* alice_msg, uint8_t* alice_key,
-             uint8_t* bob_msg, uint8_t* bob_key,
+void cleanup(uint8_t* alice_msg, size_t alice_msg_len,
+             uint8_t* alice_key, size_t alice_key_len,
+             uint8_t* bob_msg, size_t bob_msg_len,
+             uint8_t* bob_key, size_t bob_key_len,
              OQS_KEX* kex, void* alice_priv)
 {
-    free(alice_msg);
-    free(alice_key);
-    free(bob_msg);
-    free(bob_key);
+    /* Secure cleaning */
+    OQS_MEM_secure_free(alice_msg, alice_msg_len);
+    OQS_MEM_secure_free(alice_key, alice_key_len);
+    OQS_MEM_secure_free(bob_msg, bob_msg_len);
+    OQS_MEM_secure_free(bob_key, bob_key_len);
+
     OQS_KEX_alice_priv_free(kex, alice_priv);
     OQS_KEX_free(kex);
 }
 ```
 To compile the above example in a POSIX-like environment (UNIX/Linux/cygwin etc), type
 ```bash
-gcc -O2 -Wall -Wextra -I$HOME/liboqs/include -L$HOME/liboqs/ minimal_oqs.c -ominimal_oqs -loqs
+gcc -O2 -Wall -Wextra -I$HOME/liboqs/include -I$HOME/liboqs/include \
+    -L$HOME/liboqs/ minimal_oqs.c -ominimal_oqs -loqs
 ````
 It assumes that **liboqs** is installed in `$HOME` and that the `gcc` compiler toolchain is available as well.
 
@@ -176,6 +215,7 @@ project(test_oqs C)
 set(CMAKE_C_STANDARD 11)
 
 include_directories($ENV{HOME}/liboqs/include)
+
 set(SOURCE_FILES src/minimal_oqs.c)
 
 set(CMAKE_C_FLAGS "${CMAKE_C_FLAGS} -O2 -Wall -Wextra -std=c11")
