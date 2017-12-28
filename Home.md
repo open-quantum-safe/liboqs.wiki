@@ -5,4 +5,4 @@ Read more about the Open Quantum Safe project on the project website at [https:/
 - [Code analysis](https://github.com/open-quantum-safe/liboqs/wiki/Code-analysis)
 - [Coding conventions](https://github.com/open-quantum-safe/liboqs/wiki/Coding-conventions)
 - [Integrating external implementations into liboqs](https://github.com/open-quantum-safe/liboqs/wiki/Integrating-external-implementations-into-liboqs)
-- [Minimal example of a Diffie-Hellman key exchange in libOQS](https://github.com/open-quantum-safe/liboqs/wiki/Minimal)
+- [Minimal example of a Diffie-Hellman key exchange in libOQS](https://github.com/open-quantum-safe/liboqs/wiki/Minimal-example-of-a-Diffie-Hellman-post-quantum-key-exchange-method-implemented-in-libOQS)
