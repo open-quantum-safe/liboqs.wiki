@@ -207,7 +207,8 @@ gcc -O2 -Wall -Wextra -I$HOME/liboqs/include -I$HOME/liboqs/include \
 ````
 It assumes that **liboqs** is installed in `$HOME` and that the `gcc` compiler toolchain is available as well.
 
-If you use the `CMake` build system, use the following `CMakeLists.txt`
+If you use the `CMake` build system, create a separate folder for your project, 
+say `./test_oqs`, inside which copy the `minimal_oqs.c` and the `CMakeLists.txt` listed below.
 ```CMake
 cmake_minimum_required(VERSION 3.0)
 project(test_oqs C)
@@ -224,10 +225,8 @@ set(CMAKE_EXE_LINKER_FLAGS "${CMAKE_EXE_LINKER_FLAGS} -L$ENV{HOME}/liboqs")
 add_executable(test_oqs ${SOURCE_FILES})
 target_link_libraries(test_oqs oqs)
 ```
-
-To compile, create a separate folder for your project, say `./test_oqs`,
-inside which you put the `minimal_oqs.c` and the `CMakeLists.txt` listed above. Create
-a `build` subfolder in `./test_oqs`, and type inside `./test_oqs/build`
+To compile, create a `build` subfolder in `./test_oqs`, and type inside 
+`./test_oqs/build`
 
     cmake ..
     make
