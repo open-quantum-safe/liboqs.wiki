@@ -1,13 +1,10 @@
 Below is a minimal example of a Diffie-Hellman post-quantum key exchange method implemented in `libOQS`. 
-It assumes that `libOQS` is installed in `$HOME/liboqs`. 
 ```C
 /* 
  * minimal_oqs.c 
  *
  * Minimal example of a Diffie-Hellman post-quantum key exchange method
- * implemented in libOQS. In a POSIX environment, compile with
- *
- * gcc -O2 -Wall -Wextra -I$HOME/liboqs/include -L$HOME/liboqs/ minimal_oqs.c -ominimal_oqs -loqs
+ * implemented in libOQS. 
  *
 */
 
@@ -165,6 +162,11 @@ void cleanup(uint8_t* alice_msg, uint8_t* alice_key,
     OQS_KEX_free(kex);
 }
 ```
+To compile the above example in a POSIX-like environment (UNIX/Linux/cygwin etc), type
+```bash
+gcc -O2 -Wall -Wextra -I$HOME/liboqs/include -L$HOME/liboqs/ minimal_oqs.c -ominimal_oqs -loqs
+````
+It assumes that `libOQS` is installed in `$HOME` and `gcc` compiler toolchain is available as well.
 
 If you use the `CMake` build system, use the following `CMakeLists.txt`
 ```CMake
@@ -191,4 +193,3 @@ a `build` subfolder in `test_oqs`, and type inside `test_oqs/build`
     make
 
 The output will be the executable `test_oqs/build/minimal_oqs`, which you can then run.
-
