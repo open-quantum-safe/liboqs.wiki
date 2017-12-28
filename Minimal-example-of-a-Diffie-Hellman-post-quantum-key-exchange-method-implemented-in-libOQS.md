@@ -1,6 +1,15 @@
+Below is a minimal example of a Diffie-Hellman post-quantum key exchange method implemented in `libOQS`. 
+It assumes that `libOQS` is installed in `$HOME/liboqs`. In a POSIX environment, compile with
+
+    gcc -O2 -Wall -Wextra -I$HOME/liboqs/include -L$HOME/liboqs/ minimal_oqs.c -ominimal_oqs -loqs
+
 ```C
-/* Minimal example of a Diffie-Hellman post-quantum key exchange method
- * implemented in libOQS */
+/* 
+ * minimal_oqs.c 
+ *
+ * Minimal example of a Diffie-Hellman post-quantum key exchange method
+ * implemented in libOQS 
+*/
 
 #include <stdio.h>
 #include <stdlib.h>
@@ -156,3 +165,30 @@ void cleanup(uint8_t* alice_msg, uint8_t* alice_key,
     OQS_KEX_free(kex);
 }
 ```
+
+If you use the `CMake` build system, use the following `CMakeLists.txt`
+```CMake
+cmake_minimum_required(VERSION 3.0)
+project(test_oqs C)
+
+set(CMAKE_C_STANDARD 11)
+
+include_directories($ENV{HOME}/liboqs/include)
+set(SOURCE_FILES src/minimal_oqs.c)
+
+set(CMAKE_C_FLAGS "${CMAKE_C_FLAGS} -O2 -Wall -Wextra -std=c11")
+set(CMAKE_EXE_LINKER_FLAGS "${CMAKE_EXE_LINKER_FLAGS} -L$ENV{HOME}/liboqs")
+
+add_executable(test_oqs ${SOURCE_FILES})
+target_link_libraries(test_oqs oqs)
+```
+
+To compile with `CMake`, create a separate folder for your project, say `test_oqs`,
+inside which you put the `minimal_oqs.c` and the `CMakeLists.txt` listed above. Create
+a `build` subfolder in `test_oqs`, and type inside `test_oqs/build`
+
+    cmake ..
+    make
+
+The output will be the executable `test_oqs/build/minimal_oqs`, which you can then run.
+
