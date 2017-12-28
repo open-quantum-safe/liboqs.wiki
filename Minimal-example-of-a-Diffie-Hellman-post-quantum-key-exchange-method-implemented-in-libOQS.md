@@ -68,7 +68,7 @@ int main(void)
 
     /* Proceed with the Diffie-Hellman key exchange mechanism */
     printf("===============================================================\n");
-    printf("Diffie-Hellman key exchange: %s\n", kex->method_name);
+    printf("Diffie-Hellman post-quantum key exchange: %s\n", kex->method_name);
     printf("===============================================================\n");
 
     /* Alice's initial message */
