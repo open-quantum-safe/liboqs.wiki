@@ -202,8 +202,8 @@ void cleanup(uint8_t* alice_msg, size_t alice_msg_len,
 ```
 To compile the above example in a POSIX-like environment (UNIX/Linux/cygwin etc), type
 ```bash
-gcc -O2 -Wall -Wextra -I$HOME/liboqs/include -I$HOME/liboqs/include \
-    -L$HOME/liboqs/ minimal_oqs.c -ominimal_oqs -loqs
+gcc -O2 -Wall -Wextra -I$HOME/liboqs/include -L$HOME/liboqs \
+    minimal_oqs.c -ominimal_oqs -loqs
 ````
 It assumes that **liboqs** is installed in `$HOME` and that the `gcc` compiler toolchain is available as well.
 
