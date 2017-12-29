@@ -54,7 +54,7 @@ int main(void)
     OQS_KEX* kex = NULL;                                // OQS_KEX structure
 
     /* Setup the source of randomness */
-    rnd = OQS_RAND_new(OQS_RAND_alg_default);
+    rnd = OQS_RAND_new(OQS_RAND_alg_urandom_chacha20);
     if (rnd == NULL)
     {
         fprintf(stderr, "ERROR setting up the randomness source!\n");
