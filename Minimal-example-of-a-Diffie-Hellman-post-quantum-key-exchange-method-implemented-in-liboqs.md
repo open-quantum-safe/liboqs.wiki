@@ -96,8 +96,7 @@ int main(void)
     PRINT_HEX_STRING("Alice message", alice_msg, alice_msg_len)
 
     /* Bob's response */
-    success = OQS_KEX_bob(kex, alice_msg, alice_msg_len, &bob_msg,
-                          &bob_msg_len,
+    success = OQS_KEX_bob(kex, alice_msg, alice_msg_len, &bob_msg, &bob_msg_len,
                           &bob_key, &bob_key_len);
     if (success != 1)
     {
