@@ -180,12 +180,22 @@ gcc -O2 -Wall -Wextra -I$HOME/liboqs/include -L$HOME/liboqs \
     minimal_oqs.c -ominimal_oqs -loqs
 ````
 It assumes that **liboqs** is installed in `$HOME` and that the `gcc` compiler toolchain is available as well.
+The output will be the executable `minimal_oqs`.
 
 If you use the `CMake` build system, create a separate folder for your project, 
-say `./test_oqs`, inside which copy the `minimal_oqs.c` and the `CMakeLists.txt` listed below.
+say `$HOME/minimal_oqs`
+
+    mkdir $HOME/minimal_oqs
+
+inside which copy the `CMakeLists.txt` 
+
+    cp CMakeLists.txt $HOME/minimal_oqs
+
+listed below:    
+
 ```CMake
 cmake_minimum_required(VERSION 3.0)
-project(test_oqs C)
+project(minimal_oqs C)
 
 set(CMAKE_C_STANDARD 11)
 
@@ -196,13 +206,26 @@ set(SOURCE_FILES src/minimal_oqs.c)
 set(CMAKE_C_FLAGS "${CMAKE_C_FLAGS} -O2 -Wall -Wextra -std=c11")
 set(CMAKE_EXE_LINKER_FLAGS "${CMAKE_EXE_LINKER_FLAGS} -L$ENV{HOME}/liboqs")
 
-add_executable(test_oqs ${SOURCE_FILES})
-target_link_libraries(test_oqs oqs)
+add_executable(minimal_oqs ${SOURCE_FILES})
+target_link_libraries(minimal_oqs oqs)
 ```
-To compile, create a `build` subfolder in `./test_oqs`, and type inside 
-`./test_oqs/build`
+Next create a `src` folder inside `$HOME/minimal_oqs` 
 
+    mkdir $HOME/minimal_oqs/src
+
+folder in which copy the `minimal_oqs.c` example
+
+    cp minimal_oqs.c $HOME/minimal_oqs/src
+
+Finally, to compile, we recommend an out-of source build, hence create a 
+separate `build` subfolder in `$HOME/minimal_oqs`, 
+    
+    mkdir $HOME/minimal_oqs/build
+
+then 
+
+    cd $HOME/minimal_oqs/build
     cmake ..
     make
 
-The output will be the executable `./test_oqs/build/minimal_oqs`, which you can then run.
+The output will be the executable `$HOME/minimal_oqs/build/minimal_oqs`, which you can then run.
