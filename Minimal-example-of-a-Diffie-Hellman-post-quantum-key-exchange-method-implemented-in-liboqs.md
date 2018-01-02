@@ -183,7 +183,7 @@ It assumes that **liboqs** is installed in `$HOME` and that the `gcc` compiler t
 The output will be the executable `minimal_oqs`.
 
 If you use the `CMake` build system, create a separate folder for your project, 
-say `$HOME/minimal_oqs`
+e.g. `$HOME/minimal_oqs`
 
     mkdir $HOME/minimal_oqs
 
