@@ -191,7 +191,7 @@ inside which copy the `CMakeLists.txt`
 
     cp CMakeLists.txt $HOME/minimal_oqs
 
-listed below:    
+listed below    
 
 ```CMake
 cmake_minimum_required(VERSION 3.0)
@@ -209,15 +209,15 @@ set(CMAKE_EXE_LINKER_FLAGS "${CMAKE_EXE_LINKER_FLAGS} -L$ENV{HOME}/liboqs")
 add_executable(minimal_oqs ${SOURCE_FILES})
 target_link_libraries(minimal_oqs oqs)
 ```
-Next create a `src` folder inside `$HOME/minimal_oqs` 
+Next create a `src` folder inside the `$HOME/minimal_oqs` folder
 
     mkdir $HOME/minimal_oqs/src
 
-folder in which copy the `minimal_oqs.c` example
+in which copy the `minimal_oqs.c` example
 
     cp minimal_oqs.c $HOME/minimal_oqs/src
 
-Finally, to compile, we recommend an out-of source build, hence create a 
+Finally, to compile, we recommend an out-of source build. Create a 
 separate `build` subfolder in `$HOME/minimal_oqs`, 
     
     mkdir $HOME/minimal_oqs/build
@@ -228,4 +228,4 @@ then
     cmake ..
     make
 
-The output will be the executable `$HOME/minimal_oqs/build/minimal_oqs`, which you can then run.
+The output will be the executable `$HOME/minimal_oqs/build/minimal_oqs`.
