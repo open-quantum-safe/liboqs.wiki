@@ -11,8 +11,8 @@ Below is a minimal example of a Diffie-Hellman post-quantum key exchange method 
 #include <stdlib.h>
 #include <string.h>
 
+#include <oqs/common.h>
 #include <oqs/kex.h>
-#include <../src/common/common.h>
 
 /* Helper macro for displaying hexadecimal strings */
 #define PRINT_HEX_STRING(label, str, len)                        \
@@ -57,7 +57,7 @@ int main(void)
     rnd = OQS_RAND_new(OQS_RAND_alg_urandom_chacha20);
     if (rnd == NULL)
     {
-        fprintf(stderr, "ERROR setting up the randomness source!\n");
+        eprintf("ERROR setting up the randomness source!\n");
         cleanup(alice_msg, alice_msg_len, alice_key, alice_key_len,
                 bob_msg, bob_msg_len, bob_key, bob_key_len, kex, alice_priv);
 
@@ -69,7 +69,7 @@ int main(void)
     kex = OQS_KEX_new(rnd, alg_name, seed, seed_len, named_parameters);
     if (kex == NULL)
     {
-        fprintf(stderr, "new_method failed\n");
+        eprintf("new_method failed\n");
         cleanup(alice_msg, alice_msg_len, alice_key, alice_key_len,
                 bob_msg, bob_msg_len, bob_key, bob_key_len, kex, alice_priv);
 
@@ -85,7 +85,7 @@ int main(void)
     int success = OQS_KEX_alice_0(kex, &alice_priv, &alice_msg, &alice_msg_len);
     if (success != 1)
     {
-        fprintf(stderr, "OQS_KEX_alice_0 failed\n");
+        eprintf("OQS_KEX_alice_0 failed\n");
         cleanup(alice_msg, alice_msg_len, alice_key, alice_key_len,
                 bob_msg, bob_msg_len, bob_key, bob_key_len, kex, alice_priv);
 
@@ -99,7 +99,7 @@ int main(void)
                           &bob_key, &bob_key_len);
     if (success != 1)
     {
-        fprintf(stderr, "OQS_KEX_bob failed\n");
+        eprintf("OQS_KEX_bob failed\n");
         cleanup(alice_msg, alice_msg_len, alice_key, alice_key_len,
                 bob_msg, bob_msg_len, bob_key, bob_key_len, kex, alice_priv);
 
@@ -115,7 +115,7 @@ int main(void)
                               &alice_key_len);
     if (success != 1)
     {
-        fprintf(stderr, "OQS_KEX_alice_1 failed\n");
+        eprintf("OQS_KEX_alice_1 failed\n");
         cleanup(alice_msg, alice_msg_len, alice_key, alice_key_len,
                 bob_msg, bob_msg_len, bob_key, bob_key_len, kex, alice_priv);
 
@@ -127,7 +127,7 @@ int main(void)
     /* Compare key lengths */
     if (alice_key_len != bob_key_len)
     {
-        fprintf(stderr, "ERROR: Alice's session key and Bob's session keys "
+        eprintf("ERROR: Alice's session key and Bob's session keys "
                         "have different lengths (%zu vs %zu)\n",
                 alice_key_len, bob_key_len);
         cleanup(alice_msg, alice_msg_len, alice_key, alice_key_len,
@@ -140,7 +140,7 @@ int main(void)
     success = memcmp(alice_key, bob_key, alice_key_len);
     if (success != 0)
     {
-        fprintf(stderr, "ERROR: Alice's session key and Bob's session "
+        eprintf("ERROR: Alice's session key and Bob's session "
                 "key are not equal\n");
         PRINT_HEX_STRING("Alice session key", alice_key, alice_key_len)
         PRINT_HEX_STRING("Bob session key", bob_key, bob_key_len)
