@@ -170,10 +170,8 @@ void cleanup(uint8_t* alice_msg, size_t alice_msg_len,
     OQS_MEM_secure_free(alice_key, alice_key_len);
     OQS_MEM_secure_free(bob_msg, bob_msg_len);
     OQS_MEM_secure_free(bob_key, bob_key_len);
-
     OQS_KEX_alice_priv_free(kex, alice_priv);
     OQS_KEX_free(kex);
-
     OQS_RAND_free(rnd);
 }
 ```
