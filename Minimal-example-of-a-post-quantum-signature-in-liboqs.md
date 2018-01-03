@@ -81,9 +81,9 @@ int main(void)
     }
 
     /* Proceed with the signature generation */
-    printf("=====================================================\n");
-    printf("Sample computation for signature method: %s\n", s->method_name);
-    printf("=====================================================\n");
+    printf("====================================\n");
+    printf("Post-quantum signature: %s\n", s->method_name);
+    printf("====================================\n");
 
     /* Private key memory allocation */
     priv = malloc(s->priv_key_len);
