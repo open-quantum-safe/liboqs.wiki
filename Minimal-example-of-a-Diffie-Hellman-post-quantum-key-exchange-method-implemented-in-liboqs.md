@@ -13,6 +13,7 @@ Below is a minimal example of a Diffie-Hellman post-quantum key exchange method 
 
 #include <oqs/common.h>
 #include <oqs/kex.h>
+#include <oqs/rand.h>
 
 /* Helper macro for displaying hexadecimal strings */
 #define PRINT_HEX_STRING(label, str, len)                        \
