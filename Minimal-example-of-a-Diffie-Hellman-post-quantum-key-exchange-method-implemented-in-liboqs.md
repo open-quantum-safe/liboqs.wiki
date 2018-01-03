@@ -30,7 +30,7 @@ void cleanup(uint8_t* alice_msg, size_t alice_msg_len,
              uint8_t* alice_key, size_t alice_key_len,
              uint8_t* bob_msg, size_t bob_msg_len,
              uint8_t* bob_key, size_t bob_key_len,
-             OQS_KEX* kex, void* alice_priv);
+             void* alice_priv, OQS_KEX* kex, OQS_RAND* rnd);
 
 int main(void)
 {
@@ -59,8 +59,8 @@ int main(void)
     if (rnd == NULL)
     {
         eprintf("ERROR setting up the randomness source!\n");
-        cleanup(alice_msg, alice_msg_len, alice_key, alice_key_len,
-                bob_msg, bob_msg_len, bob_key, bob_key_len, kex, alice_priv);
+        cleanup(alice_msg, alice_msg_len, alice_key, alice_key_len, bob_msg,
+                bob_msg_len, bob_key, bob_key_len, alice_priv, kex, rnd);
 
         return EXIT_FAILURE;
     }
@@ -71,8 +71,8 @@ int main(void)
     if (kex == NULL)
     {
         eprintf("new_method failed\n");
-        cleanup(alice_msg, alice_msg_len, alice_key, alice_key_len,
-                bob_msg, bob_msg_len, bob_key, bob_key_len, kex, alice_priv);
+        cleanup(alice_msg, alice_msg_len, alice_key, alice_key_len, bob_msg,
+                bob_msg_len, bob_key, bob_key_len, alice_priv, kex, rnd);
 
         return EXIT_FAILURE;
     }
@@ -87,8 +87,8 @@ int main(void)
     if (success != 1)
     {
         eprintf("OQS_KEX_alice_0 failed\n");
-        cleanup(alice_msg, alice_msg_len, alice_key, alice_key_len,
-                bob_msg, bob_msg_len, bob_key, bob_key_len, kex, alice_priv);
+        cleanup(alice_msg, alice_msg_len, alice_key, alice_key_len, bob_msg,
+                bob_msg_len, bob_key, bob_key_len, alice_priv, kex, rnd);
 
         return EXIT_FAILURE;
     }
@@ -101,8 +101,8 @@ int main(void)
     if (success != 1)
     {
         eprintf("OQS_KEX_bob failed\n");
-        cleanup(alice_msg, alice_msg_len, alice_key, alice_key_len,
-                bob_msg, bob_msg_len, bob_key, bob_key_len, kex, alice_priv);
+        cleanup(alice_msg, alice_msg_len, alice_key, alice_key_len, bob_msg,
+                bob_msg_len, bob_key, bob_key_len, alice_priv, kex, rnd);
 
         return EXIT_FAILURE;
     }
@@ -117,8 +117,8 @@ int main(void)
     if (success != 1)
     {
         eprintf("OQS_KEX_alice_1 failed\n");
-        cleanup(alice_msg, alice_msg_len, alice_key, alice_key_len,
-                bob_msg, bob_msg_len, bob_key, bob_key_len, kex, alice_priv);
+        cleanup(alice_msg, alice_msg_len, alice_key, alice_key_len, bob_msg,
+                bob_msg_len, bob_key, bob_key_len, alice_priv, kex, rnd);
 
         return EXIT_FAILURE;
     }
@@ -131,8 +131,8 @@ int main(void)
         eprintf("ERROR: Alice's session key and Bob's session keys "
                         "have different lengths (%zu vs %zu)\n",
                 alice_key_len, bob_key_len);
-        cleanup(alice_msg, alice_msg_len, alice_key, alice_key_len,
-                bob_msg, bob_msg_len, bob_key, bob_key_len, kex, alice_priv);
+        cleanup(alice_msg, alice_msg_len, alice_key, alice_key_len, bob_msg,
+                bob_msg_len, bob_key, bob_key_len, alice_priv, kex, rnd);
 
         return EXIT_FAILURE;
     }
@@ -142,19 +142,19 @@ int main(void)
     if (success != 0)
     {
         eprintf("ERROR: Alice's session key and Bob's session "
-                "key are not equal\n");
+                        "key are not equal\n");
         PRINT_HEX_STRING("Alice session key", alice_key, alice_key_len)
         PRINT_HEX_STRING("Bob session key", bob_key, bob_key_len)
-        cleanup(alice_msg, alice_msg_len, alice_key, alice_key_len,
-                bob_msg, bob_msg_len, bob_key, bob_key_len, kex, alice_priv);
+        cleanup(alice_msg, alice_msg_len, alice_key, alice_key_len, bob_msg,
+                bob_msg_len, bob_key, bob_key_len, alice_priv, kex, rnd);
 
         return EXIT_FAILURE;
     }
 
     /* Success and clean-up */
     printf("Alice and Bob's session keys match.\n\n\n");
-    cleanup(alice_msg, alice_msg_len, alice_key, alice_key_len,
-            bob_msg, bob_msg_len, bob_key, bob_key_len, kex, alice_priv);
+    cleanup(alice_msg, alice_msg_len, alice_key, alice_key_len, bob_msg,
+            bob_msg_len, bob_key, bob_key_len, alice_priv, kex, rnd);
 
     return EXIT_SUCCESS;
 }
@@ -163,7 +163,7 @@ void cleanup(uint8_t* alice_msg, size_t alice_msg_len,
              uint8_t* alice_key, size_t alice_key_len,
              uint8_t* bob_msg, size_t bob_msg_len,
              uint8_t* bob_key, size_t bob_key_len,
-             OQS_KEX* kex, void* alice_priv)
+             void* alice_priv, OQS_KEX* kex, OQS_RAND* rnd)
 {
     /* Secure cleaning */
     OQS_MEM_secure_free(alice_msg, alice_msg_len);
@@ -173,6 +173,8 @@ void cleanup(uint8_t* alice_msg, size_t alice_msg_len,
 
     OQS_KEX_alice_priv_free(kex, alice_priv);
     OQS_KEX_free(kex);
+
+    OQS_RAND_free(rnd);
 }
 ```
 To compile the above example in a POSIX-like environment (UNIX/Linux/cygwin etc), type
