@@ -65,7 +65,7 @@ int main(void)
         return EXIT_FAILURE;
     }
 
-    /* Populate the QQS_KEX structure, here's where libOQS sets up
+    /* Populate the OQS_KEX structure, here's where libOQS sets up
      * the specific details of the selected KEX implementation */
     kex = OQS_KEX_new(rnd, alg_name, seed, seed_len, named_parameters);
     if (kex == NULL)
