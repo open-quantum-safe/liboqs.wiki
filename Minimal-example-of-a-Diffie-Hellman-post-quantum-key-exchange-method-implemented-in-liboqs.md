@@ -16,43 +16,43 @@ Below is a minimal example of a Diffie-Hellman post-quantum key exchange method 
 #include <oqs/rand.h>
 
 /* Helper macro for displaying hexadecimal strings */
-#define PRINT_HEX_STRING(label, str, len)                        \
-    {                                                            \
-        printf("%-20s (%4zu bytes):  ", (label), (size_t)(len)); \
-        for (size_t i = 0; i < (len); i++) {                     \
-            printf("%02X", ((unsigned char *) (str))[i]);        \
-        }                                                        \
-        printf("\n");                                            \
-    }
+#define PRINT_HEX_STRING(label, str, len)                    \
+{                                                            \
+    printf("%-20s (%4zu bytes):  ", (label), (size_t)(len)); \
+    for (size_t i = 0; i < (len); i++)                       \
+    {                                                        \
+        printf("%02X", ((unsigned char *)(str))[i]);         \
+    }                                                        \
+    printf("\n");                                            \
+}
 
 /* Cleaning up memory etc */
-void cleanup(uint8_t* alice_msg, size_t alice_msg_len,
-             uint8_t* alice_key, size_t alice_key_len,
-             uint8_t* bob_msg, size_t bob_msg_len,
-             uint8_t* bob_key, size_t bob_key_len,
-             void* alice_priv, OQS_KEX* kex, OQS_RAND* rnd);
+void cleanup(uint8_t* alice_msg, size_t alice_msg_len, uint8_t* alice_key,
+             size_t alice_key_len, uint8_t* bob_msg, size_t bob_msg_len,
+             uint8_t* bob_key, size_t bob_key_len, void* alice_priv,
+             OQS_KEX* kex, OQS_RAND* rnd);
 
 int main(void)
 {
     /* Key exchange parameters */
-    void* alice_priv = NULL;    // Alice's private key
-    uint8_t* alice_msg = NULL;  // Alice's message
-    size_t alice_msg_len = 0;   // Alice's message length
-    uint8_t* alice_key = NULL;  // Alice's final key
-    size_t alice_key_len = 0;   // Alice's final key length
+    void* alice_priv = NULL;   // Alice's private key
+    uint8_t* alice_msg = NULL; // Alice's message
+    size_t alice_msg_len = 0;  // Alice's message length
+    uint8_t* alice_key = NULL; // Alice's final key
+    size_t alice_key_len = 0;  // Alice's final key length
 
-    uint8_t* bob_msg = NULL;    // Bob's message
-    size_t bob_msg_len = 0;     // Bob's message length
-    uint8_t* bob_key = NULL;    // Bob's final key
-    size_t bob_key_len = 0;     // Bob's final key length
+    uint8_t* bob_msg = NULL; // Bob's message
+    size_t bob_msg_len = 0;  // Bob's message length
+    uint8_t* bob_key = NULL; // Bob's final key
+    size_t bob_key_len = 0;  // Bob's final key length
 
     /* Setup the key exchange protocol */
     enum OQS_KEX_alg_name alg_name = OQS_KEX_alg_lwe_frodo;     // Alg. name
     const uint8_t* seed = (unsigned char*) "01234567890123456"; // Rand. seed
     const size_t seed_len = 16;                                 // Seed length
     const char* named_parameters = "recommended";               // Named params.
-    OQS_RAND* rnd = NULL;                               // Source of randomness
-    OQS_KEX* kex = NULL;                                // OQS_KEX structure
+    OQS_RAND* rnd = NULL; // Source of randomness
+    OQS_KEX* kex = NULL;  // OQS_KEX structure
 
     /* Setup the source of randomness */
     rnd = OQS_RAND_new(OQS_RAND_alg_urandom_chacha20);
@@ -111,8 +111,7 @@ int main(void)
     PRINT_HEX_STRING("Bob session key", bob_key, bob_key_len)
 
     /* Alice processes Bob's response */
-    success = OQS_KEX_alice_1(kex, alice_priv, bob_msg, bob_msg_len,
-                              &alice_key,
+    success = OQS_KEX_alice_1(kex, alice_priv, bob_msg, bob_msg_len, &alice_key,
                               &alice_key_len);
     if (success != 1)
     {
@@ -159,11 +158,10 @@ int main(void)
     return EXIT_SUCCESS;
 }
 
-void cleanup(uint8_t* alice_msg, size_t alice_msg_len,
-             uint8_t* alice_key, size_t alice_key_len,
-             uint8_t* bob_msg, size_t bob_msg_len,
-             uint8_t* bob_key, size_t bob_key_len,
-             void* alice_priv, OQS_KEX* kex, OQS_RAND* rnd)
+void cleanup(uint8_t* alice_msg, size_t alice_msg_len, uint8_t* alice_key,
+             size_t alice_key_len, uint8_t* bob_msg, size_t bob_msg_len,
+             uint8_t* bob_key, size_t bob_key_len, void* alice_priv,
+             OQS_KEX* kex, OQS_RAND* rnd)
 {
     /* Secure cleaning */
     OQS_MEM_secure_free(alice_msg, alice_msg_len);
