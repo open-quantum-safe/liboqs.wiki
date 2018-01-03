@@ -1,7 +1,7 @@
 Below is a minimal example of a Diffie-Hellman post-quantum key exchange method implemented in **liboqs**. 
 ```C
 /*
- * minimal_oqs.c
+ * minimal_kex_oqs.c
  *
  * Minimal example of a Diffie-Hellman post-quantum key exchange method
  * implemented in liboqs.
@@ -177,55 +177,55 @@ void cleanup(uint8_t* alice_msg, size_t alice_msg_len,
 To compile the above example in a POSIX-like environment (UNIX/Linux/cygwin etc), type
 ```bash
 gcc -O2 -Wall -Wextra -I$HOME/liboqs/include -L$HOME/liboqs \
-    minimal_oqs.c -ominimal_oqs -loqs
+    minimal_kex_oqs.c -ominimal_kex_oqs -loqs
 ````
 It assumes that **liboqs** is installed in `$HOME` and that the `gcc` compiler toolchain is available as well.
-The output will be the executable `minimal_oqs`.
+The output will be the executable `minimal_kex_oqs`.
 
 If you use the `CMake` build system, create a separate folder for your project, 
-e.g. `$HOME/minimal_oqs`
+e.g. `$HOME/minimal_kex_oqs`
 
-    mkdir $HOME/minimal_oqs
+    mkdir $HOME/minimal_kex_oqs
 
 inside which copy the `CMakeLists.txt` 
 
-    cp CMakeLists.txt $HOME/minimal_oqs
+    cp CMakeLists.txt $HOME/minimal_kex_oqs
 
 listed below    
 
 ```CMake
 cmake_minimum_required(VERSION 3.0)
-project(minimal_oqs C)
+project(minimal_kex_oqs C)
 
 set(CMAKE_C_STANDARD 11)
 
 include_directories($ENV{HOME}/liboqs/include)
 
-set(SOURCE_FILES src/minimal_oqs.c)
+set(SOURCE_FILES src/minimal_kex_oqs.c)
 
 set(CMAKE_C_FLAGS "${CMAKE_C_FLAGS} -O2 -Wall -Wextra -std=c11")
 set(CMAKE_EXE_LINKER_FLAGS "${CMAKE_EXE_LINKER_FLAGS} -L$ENV{HOME}/liboqs")
 
-add_executable(minimal_oqs ${SOURCE_FILES})
-target_link_libraries(minimal_oqs oqs)
+add_executable(minimal_kex_oqs ${SOURCE_FILES})
+target_link_libraries(minimal_kex_oqs oqs)
 ```
-Next create a `src` folder inside the `$HOME/minimal_oqs` folder
+Next create a `src` folder inside the `$HOME/minimal_kex_oqs` folder
 
-    mkdir $HOME/minimal_oqs/src
+    mkdir $HOME/minimal_kex_oqs/src
 
-in which copy the `minimal_oqs.c` example
+in which copy the `minimal_kex_oqs.c` example
 
-    cp minimal_oqs.c $HOME/minimal_oqs/src
+    cp minimal_kex_oqs.c $HOME/minimal_kex_oqs/src
 
 Finally, to compile, we recommend an out-of source build. Create a 
-separate `build` subfolder in `$HOME/minimal_oqs`, 
+separate `build` subfolder in `$HOME/minimal_kex_oqs`, 
     
-    mkdir $HOME/minimal_oqs/build
+    mkdir $HOME/minimal_kex_oqs/build
 
 then 
 
-    cd $HOME/minimal_oqs/build
+    cd $HOME/minimal_kex_oqs/build
     cmake ..
     make
 
-The output will be the executable `$HOME/minimal_oqs/build/minimal_oqs`.
+The output will be the executable `$HOME/minimal_kex_oqs/build/minimal_kex_oqs`.
