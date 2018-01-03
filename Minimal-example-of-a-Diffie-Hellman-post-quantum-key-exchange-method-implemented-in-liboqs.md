@@ -58,7 +58,7 @@ int main(void)
     rnd = OQS_RAND_new(OQS_RAND_alg_urandom_chacha20);
     if (rnd == NULL)
     {
-        eprintf("ERROR setting up the randomness source!\n");
+        eprintf("ERROR: Setting up the randomness source!\n");
         cleanup(alice_msg, alice_msg_len, alice_key, alice_key_len, bob_msg,
                 bob_msg_len, bob_key, bob_key_len, alice_priv, kex, rnd);
 
@@ -70,7 +70,7 @@ int main(void)
     kex = OQS_KEX_new(rnd, alg_name, seed, seed_len, named_parameters);
     if (kex == NULL)
     {
-        eprintf("new_method failed\n");
+        eprintf("ERROR: OQS_KEX_new failed!\n");
         cleanup(alice_msg, alice_msg_len, alice_key, alice_key_len, bob_msg,
                 bob_msg_len, bob_key, bob_key_len, alice_priv, kex, rnd);
 
@@ -86,7 +86,7 @@ int main(void)
     int success = OQS_KEX_alice_0(kex, &alice_priv, &alice_msg, &alice_msg_len);
     if (success != 1)
     {
-        eprintf("OQS_KEX_alice_0 failed\n");
+        eprintf("ERROR: OQS_KEX_alice_0 failed!\n");
         cleanup(alice_msg, alice_msg_len, alice_key, alice_key_len, bob_msg,
                 bob_msg_len, bob_key, bob_key_len, alice_priv, kex, rnd);
 
@@ -100,7 +100,7 @@ int main(void)
                           &bob_key, &bob_key_len);
     if (success != 1)
     {
-        eprintf("OQS_KEX_bob failed\n");
+        eprintf("ERROR: OQS_KEX_bob failed!\n");
         cleanup(alice_msg, alice_msg_len, alice_key, alice_key_len, bob_msg,
                 bob_msg_len, bob_key, bob_key_len, alice_priv, kex, rnd);
 
@@ -116,7 +116,7 @@ int main(void)
                               &alice_key_len);
     if (success != 1)
     {
-        eprintf("OQS_KEX_alice_1 failed\n");
+        eprintf("ERROR: OQS_KEX_alice_1 failed!\n");
         cleanup(alice_msg, alice_msg_len, alice_key, alice_key_len, bob_msg,
                 bob_msg_len, bob_key, bob_key_len, alice_priv, kex, rnd);
 
@@ -129,7 +129,7 @@ int main(void)
     if (alice_key_len != bob_key_len)
     {
         eprintf("ERROR: Alice's session key and Bob's session keys "
-                        "have different lengths (%zu vs %zu)\n",
+                        "have different lengths (%zu vs %zu)!\n",
                 alice_key_len, bob_key_len);
         cleanup(alice_msg, alice_msg_len, alice_key, alice_key_len, bob_msg,
                 bob_msg_len, bob_key, bob_key_len, alice_priv, kex, rnd);
@@ -142,7 +142,7 @@ int main(void)
     if (success != 0)
     {
         eprintf("ERROR: Alice's session key and Bob's session "
-                        "key are not equal\n");
+                        "key are not equal!\n");
         PRINT_HEX_STRING("Alice session key", alice_key, alice_key_len)
         PRINT_HEX_STRING("Bob session key", bob_key, bob_key_len)
         cleanup(alice_msg, alice_msg_len, alice_key, alice_key_len, bob_msg,
@@ -152,7 +152,7 @@ int main(void)
     }
 
     /* Success and clean-up */
-    printf("Alice and Bob's session keys match.\n\n\n");
+    printf("Alice and Bob's session keys match.\n");
     cleanup(alice_msg, alice_msg_len, alice_key, alice_key_len, bob_msg,
             bob_msg_len, bob_key, bob_key_len, alice_priv, kex, rnd);
 
