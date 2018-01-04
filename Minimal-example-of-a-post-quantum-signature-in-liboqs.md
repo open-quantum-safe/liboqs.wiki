@@ -105,9 +105,9 @@ int main(void)
         return EXIT_FAILURE;
     }
 
-    /* Signature generation */
+    /* Generates the signature key pair */
     int success = OQS_SIG_keygen(s, priv, pub);
-    if (success != 1)
+    if (success != OQS_SUCCESS)
     {
         eprintf("ERROR: OQS_SIG_keygen failed!\n");
         cleanup(msg, msg_len, sig, sig_len, pub, priv, s, rnd);
@@ -129,7 +129,7 @@ int main(void)
         return EXIT_FAILURE;
     }
 
-    /* Generates the message to sign */
+    /* Generates a random message to sign */
     OQS_RAND_n(rnd, msg, msg_len);
     PRINT_HEX_STRING("Message", msg, msg_len)
 
@@ -146,7 +146,7 @@ int main(void)
 
     /* Signs the message */
     success = OQS_SIG_sign(s, priv, msg, msg_len, sig, &sig_len);
-    if (success != 1)
+    if (success != OQS_SUCCESS)
     {
         eprintf("ERROR: OQS_SIG_sign failed!\n");
         cleanup(msg, msg_len, sig, sig_len, pub, priv, s, rnd);
@@ -162,7 +162,7 @@ int main(void)
 
     /* Verification */
     success = OQS_SIG_verify(s, pub, msg, msg_len, sig, sig_len);
-    if (success != 1)
+    if (success != OQS_SUCCESS)
     {
         eprintf("ERROR: OQS_SIG_verify failed!\n");
         cleanup(msg, msg_len, sig, sig_len, pub, priv, s, rnd);
