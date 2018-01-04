@@ -84,7 +84,7 @@ int main(void)
 
     /* Alice's initial message */
     int success = OQS_KEX_alice_0(kex, &alice_priv, &alice_msg, &alice_msg_len);
-    if (success != 1)
+    if (success != OQS_SUCCESS)
     {
         eprintf("ERROR: OQS_KEX_alice_0 failed!\n");
         cleanup(alice_msg, alice_msg_len, alice_key, alice_key_len, bob_msg,
@@ -98,7 +98,7 @@ int main(void)
     /* Bob's response */
     success = OQS_KEX_bob(kex, alice_msg, alice_msg_len, &bob_msg, &bob_msg_len,
                           &bob_key, &bob_key_len);
-    if (success != 1)
+    if (success != OQS_SUCCESS)
     {
         eprintf("ERROR: OQS_KEX_bob failed!\n");
         cleanup(alice_msg, alice_msg_len, alice_key, alice_key_len, bob_msg,
@@ -113,7 +113,7 @@ int main(void)
     /* Alice processes Bob's response */
     success = OQS_KEX_alice_1(kex, alice_priv, bob_msg, bob_msg_len, &alice_key,
                               &alice_key_len);
-    if (success != 1)
+    if (success != OQS_SUCCESS)
     {
         eprintf("ERROR: OQS_KEX_alice_1 failed!\n");
         cleanup(alice_msg, alice_msg_len, alice_key, alice_key_len, bob_msg,
