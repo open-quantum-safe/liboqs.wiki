@@ -64,7 +64,7 @@ int main(void) {
 	const size_t seed_len = 16;                                  // Seed length
 	const char *named_parameters = "recommended";                // Named params.
 	OQS_RAND *rnd = NULL;                                        // Randomness src.
-	OQS_KEX *kex = NULL;                                         // OQS_KEX structure
+	OQS_KEX *kex = NULL;                                         // OQS_KEX struct.
 
 	/* Setup the source of randomness */
 	rnd = OQS_RAND_new(OQS_RAND_alg_urandom_chacha20);
