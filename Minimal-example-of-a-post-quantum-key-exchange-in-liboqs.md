@@ -63,7 +63,7 @@ int main(void) {
 	const uint8_t *seed = (unsigned char *) "01234567890123456"; // Rand. seed
 	const size_t seed_len = 16;                                  // Seed length
 	const char *named_parameters = "recommended";                // Named params.
-	OQS_RAND *rnd = NULL;                                        // Source of randomness
+	OQS_RAND *rnd = NULL;                                        // Src. of randomness
 	OQS_KEX *kex = NULL;                                         // OQS_KEX structure
 
 	/* Setup the source of randomness */
