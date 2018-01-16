@@ -16,27 +16,27 @@ Below is a minimal example of a Diffie-Hellman post-quantum key exchange method 
 #include <oqs/rand.h>
 
 /* Helper macro for displaying hexadecimal strings */
-#define PRINT_HEX_STRING(label, str, len)                        \
-	{                                                            \
+#define PRINT_HEX_STRING(label, str, len)                                \
+	{                                                                \
 		printf("%-20s (%4zu bytes):  ", (label), (size_t)(len)); \
 		for (size_t i = 0; i < (len); i++) {                     \
-			printf("%02X", ((unsigned char *) (str))[i]);        \
+			printf("%02X", ((unsigned char *) (str))[i]);    \
 		}                                                        \
 		printf("\n");                                            \
 	}
 
 /* Helper macro for partially displaying hexadecimal strings */
-#define PRINT_PARTIAL_HEX_STRING(label, str, len, sub_len)                \
-	{                                                                     \
-		printf("%-20s (%4zu bytes):  ", (label), (size_t)(len));          \
-		for (size_t i = 0; i < (sub_len); i++) {                          \
+#define PRINT_PARTIAL_HEX_STRING(label, str, len, sub_len)                            \
+	{                                                                             \
+		printf("%-20s (%4zu bytes):  ", (label), (size_t)(len));              \
+		for (size_t i = 0; i < (sub_len); i++) {                              \
 			printf("%02X", ((unsigned char *) (str))[i]);                 \
-		}                                                                 \
-		printf("...");                                                    \
-		for (size_t i = 0; i < (sub_len); i++) {                          \
+		}                                                                     \
+		printf("...");                                                        \
+		for (size_t i = 0; i < (sub_len); i++) {                              \
 			printf("%02X", ((unsigned char *) (str))[len - sub_len + i]); \
-		}                                                                 \
-		printf("\n");                                                     \
+		}                                                                     \
+		printf("\n");                                                         \
 	}
 
 /* Cleaning up memory etc */
