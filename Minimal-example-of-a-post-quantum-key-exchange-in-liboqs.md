@@ -182,7 +182,7 @@ To compile the above example in a POSIX-like environment (UNIX/Linux/cygwin etc)
 gcc -O2 -Wall -Wextra -I$HOME/liboqs/include -L$HOME/liboqs \
     minimal_kex_oqs.c -ominimal_kex_oqs -loqs
 ````
-It assumes that **liboqs** is installed in `$HOME` and that the `gcc` compiler toolchain is available as well. It also assumes that `KEX_LWE_FRODO` is enabled (true by default). The output will be the executable `minimal_kex_oqs`.
+It assumes that **liboqs** is installed in `$HOME` and that the `gcc` compiler toolchain is available as well. It also assumes that the library was compiled with `USE_KEX_LWE_FRODO` enabled (enabled by default). The output will be the executable `minimal_kex_oqs`.
 
 If you use the `CMake` build system, create a separate folder for your project, 
 e.g. `$HOME/minimal_kex_oqs`
