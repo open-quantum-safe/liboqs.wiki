@@ -39,7 +39,7 @@ int main(void) {
 	}
 
 	/* Populate the OQS_SIG structure, here's where liboqs sets up
-     * the specific details of the selected SIG implementation */
+         * the specific details of the selected SIG implementation */
 	s = OQS_SIG_new(rnd, alg_name);
 	if (s == NULL) {
 		eprintf("ERROR: OQS_SIG_new failed!\n");
