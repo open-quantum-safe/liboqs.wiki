@@ -51,7 +51,7 @@ int main(void) {
 	}
 
 	/* Populate the OQS_KEX structure, here's where liboqs sets up
-     * the specific details of the selected KEX implementation */
+         * the specific details of the selected KEX implementation */
 	kex = OQS_KEX_new(rnd, alg_name, seed, seed_len, named_parameters);
 	if (kex == NULL) {
 		eprintf("ERROR: OQS_KEX_new failed!\n");
