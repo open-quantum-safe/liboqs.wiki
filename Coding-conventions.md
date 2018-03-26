@@ -17,7 +17,7 @@ Private functions that do not have global scope can be named in any way.  Howeve
 
 ## Compilation and warnings
 
-Code will be compiled using `-std=gnu11`. The code should compile cleanly—without warnings—with the following compiler flags:
+Code will be compiled using `-std=c99`. The code should compile cleanly—without warnings—with the following compiler flags:
 
     -Wpedantic -Wall -Wextra 
 
