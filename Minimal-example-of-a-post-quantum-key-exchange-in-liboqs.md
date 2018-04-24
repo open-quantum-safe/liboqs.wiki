@@ -179,7 +179,7 @@ include_directories($ENV{HOME}/liboqs/include)
 
 set(SOURCE_FILES src/minimal_kex_oqs.c)
 
-set(CMAKE_C_FLAGS "${CMAKE_C_FLAGS} -O2 -Wall -Wextra -std=c11")
+set(CMAKE_C_FLAGS "${CMAKE_C_FLAGS} -O2 -Wall -Wextra -pedantic")
 set(CMAKE_EXE_LINKER_FLAGS "${CMAKE_EXE_LINKER_FLAGS} -L$ENV{HOME}/liboqs")
 
 add_executable(minimal_kex_oqs ${SOURCE_FILES})
