@@ -21,6 +21,10 @@ Code will be compiled using `-std=c99`. The code should compile cleanly—withou
 
     -Wpedantic -Wall -Wextra 
 
+## Zeroing-out secret values
+
+Memory involving secrets (secret keys, derived shared secrets) should be explicitly zeroed-out once it is not longer required.  `OQS_MEM_cleanse` should be used to zero-out memory on the stack; `OQS_MEM_secure_free` should be used to zero-out and deallocate memory on the heap.  Note that you should use one of these two instead of directly calling `memset` or `bzero`: an optimizing compiler may optimize out the seemingly "unnecessary" call to be `memset` or `bzero`, whereas we have taken steps in our two functions to prevent that from happening.
+
 ## Formatting
 
 Source code should be formatted using the `make prettyprint` target before committing.  We use clang-format for consistent formatting.  However, there are inconsistencies between versions of clang-format, so we have currently fixed our version of clang-format to version 3.9  
