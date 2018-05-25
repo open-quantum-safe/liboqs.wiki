@@ -36,9 +36,7 @@ void cleanup_heap(uint8_t *secret_key, uint8_t *shared_secret_e, uint8_t *shared
  * indicating which algorithms were enabled when this instance of liboqs
  * was compiled.
  */
-OQS_STATUS example_stack()
-{
-
+OQS_STATUS example_stack() {
     uint8_t public_key[OQS_KEM_frodokem_640_aes_length_public_key];
     uint8_t secret_key[OQS_KEM_frodokem_640_aes_length_secret_key];
     uint8_t ciphertext[OQS_KEM_frodokem_640_aes_length_ciphertext];
@@ -84,7 +82,6 @@ OQS_STATUS example_stack()
  * must check that the OQS_KEM object returned is not NULL.
  */
 OQS_STATUS example_heap() {
-
     OQS_KEM *kem = NULL;
     uint8_t *public_key = NULL;
     uint8_t *secret_key = NULL;
