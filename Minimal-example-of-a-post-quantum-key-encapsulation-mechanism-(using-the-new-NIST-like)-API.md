@@ -205,7 +205,7 @@ set(CMAKE_C_FLAGS "${CMAKE_C_FLAGS} -O2 -Wall -Wextra -pedantic")
 set(CMAKE_EXE_LINKER_FLAGS "${CMAKE_EXE_LINKER_FLAGS} -L$ENV{HOME}/liboqs")
 
 add_executable(minimal_kem_oqs ${SOURCE_FILES})
-target_link_libraries(minimal_kem_oqs crypto oqs) 
+target_link_libraries(minimal_kem_oqs oqs) 
 ```
 Next create a `src` folder inside the `$HOME/minimal_kem_oqs` folder
 
