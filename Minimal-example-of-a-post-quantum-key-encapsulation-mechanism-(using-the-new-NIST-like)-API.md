@@ -37,6 +37,10 @@ void cleanup_heap(uint8_t *secret_key, uint8_t *shared_secret_e, uint8_t *shared
  * was compiled.
  */
 OQS_STATUS example_stack() {
+#ifndef OQS_ENABLE_KEM_frodokem_640_aes // if FrodoKEM-640-AES was not enabled at compile-time
+    printf("[example_stack] OQS_KEM_frodokem_640_aes was not enabled at compile-time.\n");
+    return OQS_ERROR;
+#endif
     uint8_t public_key[OQS_KEM_frodokem_640_aes_length_public_key];
     uint8_t secret_key[OQS_KEM_frodokem_640_aes_length_secret_key];
     uint8_t ciphertext[OQS_KEM_frodokem_640_aes_length_ciphertext];
@@ -137,14 +141,10 @@ OQS_STATUS example_heap() {
 }
 
 int main(void) {
-#ifdef OQS_ENABLE_KEM_frodokem_640_aes // if FrodoKEM-640-AES was enabled at compile-time
-    example_stack();
-    example_heap();
-    return EXIT_SUCCESS;
-#else
-    printf("[example_stack] OQS_KEM_frodokem_640_aes was not enabled at compile-time.\n");
-    return EXIT_FAILURE;
-#endif
+    if(example_stack() == OQS_SUCCESS && example_heap() == OQS_SUCCESS)
+        return EXIT_SUCCESS;
+    else
+        return EXIT_FAILURE;
 }
 
 void cleanup_stack(uint8_t *secret_key, size_t secret_key_len,
@@ -156,8 +156,7 @@ void cleanup_stack(uint8_t *secret_key, size_t secret_key_len,
 
 void cleanup_heap(uint8_t *secret_key, uint8_t *shared_secret_e, uint8_t *shared_secret_d,
                   uint8_t *public_key, uint8_t *ciphertext, OQS_KEM *kem) {
-    if (kem != NULL)
-    {
+    if (kem != NULL) {
         OQS_MEM_secure_free(secret_key, kem->length_secret_key);
         OQS_MEM_secure_free(shared_secret_e, kem->length_shared_secret);
         OQS_MEM_secure_free(shared_secret_d, kem->length_shared_secret);
