@@ -73,6 +73,19 @@ for f in ${FILES} ; do
     echo ${f}
     ${PRINT_RESET}
     diff "liboqs-nist/${f}" "liboqs-master/${f}"
+    DIFF_RET_VAL=$?
+    if [ -n "${VISUAL_DIFF}" ]; then
+        if [ ${DIFF_RET_VAL} -eq 1 ]; then
+            ${PRINT_YELLOW}
+            read -p "Differences were found in ${f}.  View in graphical diff? " -n 1 -r
+            echo    # (optional) move to a new line
+            ${PRINT_RESET}
+            if [[ $REPLY =~ ^[Yy]$ ]];
+            then
+                ${VISUAL_DIFF} "liboqs-nist/${f}" "liboqs-master/${f}"
+            fi
+        fi
+    fi
 done
 
 # FIXME: Remove once Issue #400 lands
