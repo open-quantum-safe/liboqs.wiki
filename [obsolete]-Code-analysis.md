@@ -1,3 +1,5 @@
+_[This page refers to old instructions, and is temporarily obsolete.  We plan to revise it later in 2018 / early 2019.]_
+
 ## Static analysis using scan-build
 
 We occasionally run Clang's static analyzer scan-build ([http://clang-analyzer.llvm.org/scan-build.html](http://clang-analyzer.llvm.org/scan-build.html)) on liboqs.  Our goal is for scan-build to pass with no warnings.  It can be run as follows:
