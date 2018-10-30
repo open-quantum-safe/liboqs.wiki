@@ -1,4 +1,4 @@
-Below is a minimal example of a post-quantum key encapsulation implemented in **liboqs**. 
+Below is a minimal example of a post-quantum key encapsulation implemented in **liboqs**. This source is available in both [nist-branch](https://github.com/open-quantum-safe/liboqs/blob/nist-branch/src/kem/example_kem.c) and [master-branch](https://github.com/open-quantum-safe/liboqs/blob/master/tests/example_kem.c).
 ```C
 /*
  * example_kem.c
