@@ -1,4 +1,4 @@
-Below is a minimal example of a post-quantum signature method implemented in **liboqs** for the [nist-branch](https://github.com/open-quantum-safe/liboqs). 
+Below is a minimal example of a post-quantum signature method implemented in **liboqs** for the [nist-branch](https://github.com/open-quantum-safe/liboqs). The master version is [here](https://github.com/open-quantum-safe/liboqs/tree/master).
 ```C
 /*
  * example_sig.c
