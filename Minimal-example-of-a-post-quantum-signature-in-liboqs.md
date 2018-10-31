@@ -1,205 +1,179 @@
-Below is a minimal example of a post-quantum signature method implemented in **liboqs**. 
+Below is a minimal example of a post-quantum signature method implemented in **liboqs** for the [nist-branch](https://github.com/open-quantum-safe/liboqs). 
 ```C
 /*
- * minimal_sig_oqs.c
+ * example_sig.c
  *
- * Minimal example of a post-quantum signature method implemented in liboqs.
+ * Minimal example of a post-quantum signature method implemented in liboqs for nist-branch
  *
 */
+#include <stdbool.h>
 #include <stdio.h>
 #include <stdlib.h>
+#include <string.h>
 
 #include <oqs/oqs.h>
 
-/* Cleaning up memory etc */
-void cleanup(uint8_t *msg, size_t msg_len, uint8_t *sig, size_t sig_len,
-             uint8_t *pub, uint8_t *priv, OQS_SIG *s, OQS_RAND *rnd);
+#define MESSAGE_LEN 50
 
-int main(void) {
-	uint8_t *priv = NULL; // Private key
-	uint8_t *pub = NULL;  // Public key
-	uint8_t *msg = NULL;  // Message
-	size_t msg_len = 0;   // Message's length
-	uint8_t *sig = NULL;  // Signature
-	size_t sig_len = 0;   // Signature's length
+/* This function gives an example of the signing operations
+ * using only compile-time macros and allocating variables
+ * statically on the stack, calling a specific algorithm's functions
+ * directly.
+ *
+ * The macros OQS_SIG_qTESLA_I_length_* and the functions OQS_SIG_qTESLA_I_*
+ * are only defined if the algorithm qTESLA-I was enabled at compile-time
+ * which must be checked using the OQS_ENABLE_SIG_qTESLA_I macro.
+ *
+ * <oqs/config.h>, which is included in <oqs/oqs.h>, contains macros
+ * indicating which algorithms were enabled when this instance of liboqs
+ * was compiled.
+ */
+static OQS_STATUS example_stack() {
 
-	enum OQS_SIG_algid alg_name = OQS_SIG_picnic_default; // Algorithm name
-	// Equivalent to OQS_SIG_picnic_L1_FS
+#ifdef OQS_ENABLE_SIG_qTESLA_I
 
-	OQS_RAND *rnd = NULL; // Source of randomness
-	OQS_SIG *s = NULL;    // OQS_SIG structure
+	OQS_STATUS rc;
+	OQS_STATUS ret = OQS_ERROR;
 
-	/* Setup the source of randomness */
-	rnd = OQS_RAND_new(OQS_RAND_alg_urandom_chacha20);
-	if (rnd == NULL) {
-		eprintf("ERROR: Setting up the randomness source!\n");
-		cleanup(msg, msg_len, sig, sig_len, pub, priv, s, rnd);
+	uint8_t public_key[OQS_SIG_qTESLA_I_length_public_key];
+	uint8_t secret_key[OQS_SIG_qTESLA_I_length_secret_key];
+	uint8_t message[MESSAGE_LEN + OQS_SIG_qTESLA_I_length_sig_overhead];
+	uint8_t signed_message[MESSAGE_LEN + OQS_SIG_qTESLA_I_length_sig_overhead];
+	uint8_t opened_message[MESSAGE_LEN + OQS_SIG_qTESLA_I_length_sig_overhead];
+	size_t message_len = MESSAGE_LEN;
+	size_t signed_message_len;
+	size_t opened_message_len;
 
-		return EXIT_FAILURE;
+	OQS_randombytes(message, message_len);
+
+	rc = OQS_SIG_qTESLA_I_keypair(public_key, secret_key);
+	if (rc != OQS_SUCCESS) {
+		fprintf(stderr, "ERROR: OQS_SIG_qTESLA_I_keypair failed!\n");
+		goto err;
 	}
-
-	/* Populate the OQS_SIG structure, here's where liboqs sets up
-         * the specific details of the selected SIG implementation */
-	s = OQS_SIG_new(rnd, alg_name);
-	if (s == NULL) {
-		eprintf("ERROR: OQS_SIG_new failed!\n");
-		cleanup(msg, msg_len, sig, sig_len, pub, priv, s, rnd);
-
-		return EXIT_FAILURE;
+	rc = OQS_SIG_qTESLA_I_sign(signed_message, &signed_message_len, message, message_len, secret_key);
+	if (rc != OQS_SUCCESS) {
+		fprintf(stderr, "ERROR: OQS_SIG_qTESLA_I_sign failed!\n");
+		goto err;
 	}
-
-	/* Proceed with the signature generation */
-	printf("====================================\n");
-	printf("Post-quantum signature: %s\n", s->method_name);
-	printf("====================================\n");
-
-	/* Private key memory allocation */
-	priv = malloc(s->priv_key_len);
-	if (priv == NULL) {
-		eprintf("ERROR: priv malloc failed!\n");
-		cleanup(msg, msg_len, sig, sig_len, pub, priv, s, rnd);
-
-		return EXIT_FAILURE;
+	rc = OQS_SIG_qTESLA_I_sign_open(opened_message, &opened_message_len, signed_message, signed_message_len, public_key);
+	if (rc != OQS_SUCCESS) {
+		fprintf(stderr, "ERROR: OQS_SIG_qTESLA_I_sign_open failed!\n");
+		goto err;
 	}
+	printf("[example_stack] OQS_SIG_qTESLA_I operations completed.\n");
+	ret = OQS_SUCCESS; // success!
+	goto cleanup;
 
-	/* Public key memory generation */
-	pub = malloc(s->pub_key_len);
-	if (pub == NULL) {
-		eprintf("ERROR: pub malloc failed!\n");
-		cleanup(msg, msg_len, sig, sig_len, pub, priv, s, rnd);
+err:
+	ret = OQS_ERROR;
 
-		return EXIT_FAILURE;
-	}
+cleanup:
+	OQS_MEM_cleanse(secret_key, OQS_SIG_qTESLA_I_length_secret_key);
+	return ret;
 
-	/* Generates the signature key pair */
-	OQS_STATUS success = OQS_SIG_keygen(s, priv, pub);
-	if (success != OQS_SUCCESS) {
-		eprintf("ERROR: OQS_SIG_keygen failed!\n");
-		cleanup(msg, msg_len, sig, sig_len, pub, priv, s, rnd);
+#else
+	printf("[example_stack] OQS_SIG_qTESLA_I was not enabled at compile-time.\n");
+	return OQS_ERROR;
 
-		return EXIT_FAILURE;
-	}
-
-	OQS_print_hex_string("Private key", priv, s->priv_key_len);
-	OQS_print_hex_string("Public key", pub, s->pub_key_len);
-
-	/* Allocates the memory for the message to sign */
-	msg_len = 64; // TODO: randomize based on scheme's max length
-	msg = malloc(msg_len);
-	if (msg == NULL) {
-		eprintf("ERROR: msg malloc failed!\n");
-		cleanup(msg, msg_len, sig, sig_len, pub, priv, s, rnd);
-
-		return EXIT_FAILURE;
-	}
-
-	/* Generates a random message to sign */
-	OQS_RAND_n(rnd, msg, msg_len);
-	OQS_print_hex_string("Message", msg, msg_len);
-
-	/* Allocates memory for the signature */
-	sig_len = s->max_sig_len;
-	sig = malloc(sig_len);
-	if (sig == NULL) {
-		eprintf("ERROR: sig malloc failed!\n");
-		cleanup(msg, msg_len, sig, sig_len, pub, priv, s, rnd);
-
-		return EXIT_FAILURE;
-	}
-
-	/* Signs the message */
-	success = OQS_SIG_sign(s, priv, msg, msg_len, sig, &sig_len);
-	if (success != OQS_SUCCESS) {
-		eprintf("ERROR: OQS_SIG_sign failed!\n");
-		cleanup(msg, msg_len, sig, sig_len, pub, priv, s, rnd);
-
-		return EXIT_FAILURE;
-	}
-
-	if (sig_len > 40) {
-		// only print the parts of the sig if too long
-		OQS_print_part_hex_string("Signature", sig, sig_len, 20);
-	}
-
-	/* Verification */
-	success = OQS_SIG_verify(s, pub, msg, msg_len, sig, sig_len);
-	if (success != OQS_SUCCESS) {
-		eprintf("ERROR: OQS_SIG_verify failed!\n");
-		cleanup(msg, msg_len, sig, sig_len, pub, priv, s, rnd);
-
-		return EXIT_FAILURE;
-	}
-
-	/* Success and clean-up */
-	printf("Signature is valid.\n");
-	cleanup(msg, msg_len, sig, sig_len, pub, priv, s, rnd);
-
-	return EXIT_SUCCESS;
+#endif
 }
 
-/* Cleaning up memory etc */
-void cleanup(uint8_t *msg, size_t msg_len, uint8_t *sig, size_t sig_len,
-             uint8_t *pub, uint8_t *priv, OQS_SIG *s, OQS_RAND *rnd) {
-	OQS_MEM_secure_free(msg, msg_len);
-	OQS_MEM_secure_free(sig, sig_len);
-	OQS_MEM_secure_free(pub, s->pub_key_len);
-	OQS_MEM_secure_free(priv, s->priv_key_len);
-	OQS_SIG_free(s);
-	OQS_RAND_free(rnd);
+/* This function gives an example of the signing operations,
+ * allocating variables dynamically on the heap and calling the generic
+ * OQS_SIG object.
+ *
+ * This does not require the use of compile-time macros to check if the
+ * algorithm in question was enabled at compile-time; instead, the caller
+ * must check that the OQS_SIG object returned is not NULL.
+ */
+static OQS_STATUS example_heap() {
+
+	OQS_SIG *sig = NULL;
+	uint8_t *public_key = NULL;
+	uint8_t *secret_key = NULL;
+	uint8_t *message = NULL;
+	uint8_t *signed_message = NULL;
+	uint8_t *opened_message = NULL;
+	size_t message_len = 50;
+	size_t signed_message_len;
+	size_t opened_message_len;
+	OQS_STATUS rc;
+	OQS_STATUS ret = OQS_ERROR;
+
+	sig = OQS_SIG_new(OQS_SIG_alg_qTESLA_I);
+	if (sig == NULL) {
+		printf("[example_heap]  OQS_SIG_alg_qTESLA_I was not enabled at compile-time.\n");
+		return OQS_ERROR;
+	}
+
+	public_key = malloc(sig->length_public_key);
+	secret_key = malloc(sig->length_secret_key);
+	message = malloc(message_len + sig->length_sig_overhead);
+	signed_message = malloc(message_len + sig->length_sig_overhead);
+	opened_message = malloc(message_len + sig->length_sig_overhead);
+	if ((public_key == NULL) || (secret_key == NULL) || (message == NULL) || (signed_message == NULL) || (opened_message == NULL)) {
+		fprintf(stderr, "ERROR: malloc failed!\n");
+		goto err;
+	}
+
+	OQS_randombytes(message, message_len);
+
+	rc = OQS_SIG_keypair(sig, public_key, secret_key);
+	if (rc != OQS_SUCCESS) {
+		fprintf(stderr, "ERROR: OQS_SIG_keypair failed!\n");
+		goto err;
+	}
+	rc = OQS_SIG_sign(sig, signed_message, &signed_message_len, message, message_len, secret_key);
+	if (rc != OQS_SUCCESS) {
+		fprintf(stderr, "ERROR: OQS_SIG_sign failed!\n");
+		goto err;
+	}
+	rc = OQS_SIG_sign_open(sig, opened_message, &opened_message_len, signed_message, signed_message_len, public_key);
+	if (rc != OQS_SUCCESS) {
+		fprintf(stderr, "ERROR: OQS_SIG_sign_open failed!\n");
+		goto err;
+	}
+
+	printf("[example_heap]  OQS_SIG_qTESLA_I operations completed.\n");
+	ret = OQS_SUCCESS; // success
+	goto cleanup;
+
+err:
+	ret = OQS_ERROR;
+
+cleanup:
+	if (sig != NULL) {
+		OQS_MEM_secure_free(secret_key, sig->length_secret_key);
+	}
+	OQS_MEM_insecure_free(public_key);
+	OQS_MEM_insecure_free(opened_message);
+	OQS_MEM_insecure_free(signed_message);
+	OQS_MEM_insecure_free(message);
+	OQS_SIG_free(sig);
+
+	return ret;
+}
+
+int main() {
+	example_stack();
+	example_heap();
 }
 ```
-To compile the above example in a POSIX-like environment (UNIX/Linux/cygwin etc), type
+To compile the above example in a POSIX-like environment (UNIX/Linux/cygwin etc), first ensure ```nist-branch``` is active:
+```bash
+git checkout nist-branch
+```
+
+If the version of liboqs has the ```examples``` target for ```make``` try:
+```bash
+make example_sig
+./example_sig
+```
+
+Alternatively, to compile the example directly, type:
 ```bash
 gcc -O2 -Wall -Wextra -I$HOME/liboqs/include -L$HOME/liboqs \
-    minimal_sig_oqs.c -ominimal_sig_oqs -loqs
+    example_sig.c -o example_sig -loqs -lm
 ````
-It assumes that **liboqs** is installed in `$HOME` and that the `gcc` compiler toolchain is available as well. It also assumes that the library was compiled with `USE_SIG_PICNIC` enabled (enabled by default).
-The output will be the executable `minimal_sig_oqs`.
-
-If you use the `CMake` build system, create a separate folder for your project, 
-e.g. `$HOME/minimal_sig_oqs`
-
-    mkdir $HOME/minimal_sig_oqs
-
-inside which copy the `CMakeLists.txt` 
-
-    cp CMakeLists.txt $HOME/minimal_sig_oqs
-
-listed below    
-
-```CMake
-cmake_minimum_required(VERSION 3.0)
-project(minimal_sig_oqs C)
-
-set(CMAKE_C_STANDARD 11)
-
-include_directories($ENV{HOME}/liboqs/include)
-
-set(SOURCE_FILES src/minimal_sig_oqs.c)
-
-set(CMAKE_C_FLAGS "${CMAKE_C_FLAGS} -O2 -Wall -Wextra -std=c11")
-set(CMAKE_EXE_LINKER_FLAGS "${CMAKE_EXE_LINKER_FLAGS} -L$ENV{HOME}/liboqs")
-
-add_executable(minimal_sig_oqs ${SOURCE_FILES})
-target_link_libraries(minimal_sig_oqs oqs)
-```
-Next create a `src` folder inside the `$HOME/minimal_sig_oqs` folder
-
-    mkdir $HOME/minimal_sig_oqs/src
-
-in which copy the `minimal_sig_oqs.c` example
-
-    cp minimal_sig_oqs.c $HOME/minimal_sig_oqs/src
-
-Finally, to compile, we recommend an out-of source build. Create a 
-separate `build` subfolder in `$HOME/minimal_sig_oqs`, 
-    
-    mkdir $HOME/minimal_sig_oqs/build
-
-then 
-
-    cd $HOME/minimal_sig_oqs/build
-    cmake ..
-    make
-
-The output will be the executable `$HOME/minimal_sig_oqs/build/minimal_sig_oqs`.
+This assumes that **liboqs** is installed in `$HOME` and that the `gcc` compiler toolchain is available as well (including libmath). It also assumes that the library was compiled with `OQS_ENABLE_SIG_qTESLA_I*` enabled (enabled by default). The output will be the executable `example_sig`.
