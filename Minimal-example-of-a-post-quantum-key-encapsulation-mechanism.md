@@ -199,57 +199,9 @@ make example_kem
 Alternatively, to compile the example directly, type:
 ```bash
 gcc -O2 -Wall -Wextra -I$HOME/liboqs/include -L$HOME/liboqs \
-    minimal_kem_oqs.c -o example_kem -loqs -lm
+    example_kem.c -o example_kem -loqs -lm
 ````
 This assumes **liboqs** is installed in `$HOME` and that the `gcc` compiler toolchain is available as well (including libmath). It also assumes that the library was compiled with `FrodoKEM-640-AES` enabled (enabled by default). The output will be the executable `example_kem`.
-
-If you use the `CMake` build system, create a separate folder for your project, 
-e.g. `$HOME/minimal_kem_oqs`
-
-    mkdir $HOME/minimal_kem_oqs
-
-inside which copy the `CMakeLists.txt` 
-
-    cp CMakeLists.txt $HOME/minimal_kem_oqs
-
-listed below    
-
-```CMake
-cmake_minimum_required(VERSION 3.0)
-project(minimal_kem_oqs C)
-
-set(CMAKE_C_STANDARD 99)
-
-include_directories($ENV{HOME}/liboqs/include)
-
-set(SOURCE_FILES src/minimal_kem_oqs.c)
-
-set(CMAKE_C_FLAGS "${CMAKE_C_FLAGS} -O2 -Wall -Wextra -pedantic")
-set(CMAKE_EXE_LINKER_FLAGS "${CMAKE_EXE_LINKER_FLAGS} -L$ENV{HOME}/liboqs")
-
-add_executable(minimal_kem_oqs ${SOURCE_FILES})
-target_link_libraries(minimal_kem_oqs oqs) 
-```
-Next create a `src` folder inside the `$HOME/minimal_kem_oqs` folder
-
-    mkdir $HOME/minimal_kem_oqs/src
-
-in which copy the `minimal_kem_oqs.c` example
-
-    cp minimal_kem_oqs.c $HOME/minimal_kem_oqs/src
-
-Finally, to compile, we recommend an out-of source build. Create a 
-separate `build` subfolder in `$HOME/minimal_kem_oqs`, 
-    
-    mkdir $HOME/minimal_kem_oqs/build
-
-then 
-
-    cd $HOME/minimal_kem_oqs/build
-    cmake ..
-    make
-
-The output will be the executable `$HOME/minimal_kem_oqs/build/minimal_kem_oqs`.
 
 **Compiling for master branch**
 
