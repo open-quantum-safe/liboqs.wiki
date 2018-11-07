@@ -5,13 +5,11 @@ Subdirectories of `src` contain modules.  The first component of a module name i
 ### nist-branch
 
 - For sigs, every module uses the algorithm name in the `liboqs/src/sig` directory.
-
 - For key encapsulation methods, every module uses the algorithm name in `liboqs/src/kem`.
 
 ### master-branch
 
 - TODO: for sigs there's something odd with src/sig/sig_[algorithm] and src/sig/[algorithm]
-
 - For key encapsulation methods, every module uses the algorithm name `liboqs/src/kem`.
 
 ## Function naming and scoping
