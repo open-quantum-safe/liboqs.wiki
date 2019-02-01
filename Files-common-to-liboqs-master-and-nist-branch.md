@@ -2,7 +2,6 @@ There are many files in liboqs master branch and nist-branch that are meant to b
 
 Here is a list of files that are meant to be synchronized, and a brief statement of whether they are meant to be identical, or what differences are expected.
 
-- `.travis/algorithm-datasheets-check.sh` - Identical, temporarily different until Issue #399 is resolved
 - `.travis/all-tests.sh` - Significant differences because of different build systems used
 - `.travis/defs.sh` - Identical
 - `.travis/free-check.sh` - Identical
@@ -16,8 +15,8 @@ Here is a list of files that are meant to be synchronized, and a brief statement
 - `src/common/common.h` - Identical except for Windows includes
 - `src/common/common.c` - Identical
 - `src/common/rand_nist.c` - Identical except for OpenSSL includes
-- `src/common/rand.c` - Identical except for OpenSSL and Windows includes, temporarily different until Issue  #389 is resolved
-- `src/common/rand.h` - Identical, temporarily different until Issue #389 is resolved
+- `src/common/rand.c` - Identical except for OpenSSL and Windows includesresolved
+- `src/common/rand.h` - Identical
 - `src/kem/kem.c` - Identical except for algorithm identifiers and instantiations
 - `src/kem/kem.h` - Identical except for algorithm identifiers and includes
 - `src/sig/sig.c` - Identical except for algorithm identifiers and instantiations, Windows includes, and the difference that nist-branch has a combined signature+message whereas master has a separate signature
