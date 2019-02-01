@@ -58,8 +58,7 @@ FILES="${FILES} src/oqs.h"
 FILES="${FILES} src/common/common.h src/common/common.c src/common/rand_nist.c src/common/rand.c src/common/rand.h"
 FILES="${FILES} src/kem/kem.c src/kem/kem.h"
 FILES="${FILES} src/sig/sig.c src/sig/sig.h"
-# FIXME: Uncomment once Issue #400 lands
-# FILES="${FILES} tests/ds_benchmark.h tests/example_kem.c tests/example_sig.c tests/kat_kem.c tests/speed_kem.c tests/speed_sig.c tests/test_kem.c tests/test_sig.c"
+FILES="${FILES} tests/ds_benchmark.h tests/example_kem.c tests/example_sig.c tests/kat_kem.c tests/speed_kem.c tests/speed_sig.c tests/test_kem.c tests/test_sig.c"
 FILES="${FILES} .clang-format"
 
 ${PRINT_GREEN}
@@ -86,45 +85,4 @@ for f in ${FILES} ; do
         fi
     fi
 done
-
-# FIXME: Remove once Issue #400 lands
-${PRINT_YELLOW}
-echo "ds_benchmark.h"
-${PRINT_RESET}
-diff "liboqs-nist/src/common/ds_benchmark.h" "liboqs-master/tests/ds_benchmark.h"
-
-${PRINT_YELLOW}
-echo "example_kem.c"
-${PRINT_RESET}
-diff "liboqs-nist/src/kem/example_kem.c" "liboqs-master/tests/example_kem.c"
-
-${PRINT_YELLOW}
-echo "example_sig.c"
-${PRINT_RESET}
-diff "liboqs-nist/src/sig/example_sig.c" "liboqs-master/tests/example_sig.c"
-
-${PRINT_YELLOW}
-echo "kat_kem.c"
-${PRINT_RESET}
-diff "liboqs-nist/src/kem/kat_kem.c" "liboqs-master/tests/kat_kem.c"
-
-${PRINT_YELLOW}
-echo "speed_kem.c"
-${PRINT_RESET}
-diff "liboqs-nist/src/kem/speed_kem.c" "liboqs-master/tests/speed_kem.c"
-
-${PRINT_YELLOW}
-echo "speed_sig.c"
-${PRINT_RESET}
-diff "liboqs-nist/src/sig/speed_sig.c" "liboqs-master/tests/speed_sig.c"
-
-${PRINT_YELLOW}
-echo "test_kem.c"
-${PRINT_RESET}
-diff "liboqs-nist/src/kem/test_kem.c" "liboqs-master/tests/test_kem.c"
-
-${PRINT_YELLOW}
-echo "test_sig.c"
-${PRINT_RESET}
-diff "liboqs-nist/src/sig/test_sig.c" "liboqs-master/tests/test_sig.c"
 ```
