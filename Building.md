@@ -20,14 +20,11 @@ Then proceed with the getting the source and building as you would on the Ubuntu
 
 # ARM
 
-Binaries for ARM can be cross-compiled from Ubuntu Linux.  Builds are tested using the Travis continuous integration system on Ubuntu 14.04.5 with QEMU target CPU Cortex-A8.
+Binaries for ARM can also be cross-compiled on Linux.  In order to cross compile, you need to have an appropriate toolchain installed, and to test you need QEMU installed.  
 
-In order to cross compile, you need to have an appropriate toolchain installed, and to test you need QEMU installed. On Ubuntu:
+For example, to cross compile for ARMv7 (armel) on Ubuntu Linux, first install the required toolchain, then use the scripts below to build and test on an emulated ARM Cortex-A8:
 
 	sudo apt install gcc-arm-linux-gnueabi libc6-dev-armel-cross qemu
-
-Once the toolchain is installed, you can use the following scripts to build and test ARM builds from Ubuntu Linux:
-
 	scripts/arm-cross-compile.sh
 	scripts/arm-run-tests-qemu.sh
 
