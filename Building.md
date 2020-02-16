@@ -1,34 +1,29 @@
 This page contains instructions for building liboqs on the following platforms:
 
-- [OpenBSD](#openBSD)
+- [OpenBSD](#openbsd)
 - [ARM](#arm)
 
 # OpenBSD
 
 Install the dependencies using pkg_add:
 
-	pkg_add automake libtool
+	pkg_add cmake ninja
 	pip3 install pytest
-
-Set the environment variables `AUTOCONF_VERSION` and
-`AUTOMAKE_VERSION` to a version installed on your system.
-
-	export AUTOCONF_VERSION=`ls -1 /usr/local/bin/autoreconf-* | sort | tail -n 1 | cut -d'-' -f2`
-	export AUTOMAKE_VERSION=`ls -1 /usr/local/bin/automake-* | sort | tail -n 1 | cut -d'-' -f2`
 
 Then proceed with the getting the source and building as you would on the Ubuntu operating system.
 
 # ARM
 
-Binaries for ARM can also be cross-compiled on Linux.  In order to cross compile, you need to have an appropriate toolchain installed, and to test you need QEMU installed.  
+Binaries for ARM can also be cross-compiled on Linux.  In order to cross compile, you need to have an appropriate toolchain installed, and then supplying CMake with an appropriate [toolchain](https://cmake.org/cmake/help/latest/manual/cmake-toolchains.7.html) file.  
 
-For example, to cross compile for ARMv7 (armel) on Ubuntu Linux, first install the required toolchain, then use the scripts below to build and test on an emulated ARM Cortex-A8:
+For example, to cross compile for a Raspberry Pi from Ubuntu Bionic:
 
-	sudo apt install gcc-arm-linux-gnueabi libc6-dev-armel-cross qemu
-	scripts/arm-cross-compile.sh
-	scripts/arm-run-tests-qemu.sh
+	apt install gcc-8-arm-linux-gnueabihf
+	mkdir build && cd build
+	cmake -GNinja -DCMAKE_TOOLCHAIN_FILE=../.CMake/toolchain-rasppi.cmake -DUSE_OPENSSL=OFF ..
+	ninja
 
-At present there are still some quirks with our ARM build, including problems with Picnic and qTESLA and the known answer tests causing build errors or segmentation faults.  See issues [#461](https://github.com/open-quantum-safe/liboqs/issues/461), [#462](https://github.com/open-quantum-safe/liboqs/issues/462), and [#463](https://github.com/open-quantum-safe/liboqs/issues/463).
+At present there is a known bug involving running qTESLA on ARM see issue [#578](https://github.com/open-quantum-safe/liboqs/issues/578).
 
 
 
