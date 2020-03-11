@@ -8,5 +8,4 @@ Read more about the Open Quantum Safe project on the project website at [https:/
 ## Development
 
 - [Coding conventions](https://github.com/open-quantum-safe/liboqs/wiki/Coding-conventions)
-- [Files common to liboqs master and nist branch](https://github.com/open-quantum-safe/liboqs/wiki/Files-common-to-liboqs-master-and-nist-branch)
 - [Release process](https://github.com/open-quantum-safe/liboqs/wiki/Release-process)
