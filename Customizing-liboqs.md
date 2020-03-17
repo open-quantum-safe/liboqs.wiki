@@ -4,7 +4,6 @@ Various options can be passed to cmake during the build file generation process 
 - [CMAKE_BUILD_TYPE](#CMAKE_BUILD_TYPE)
 - [OQS_BUILD_TYPE](#OQS_BUILD_TYPE)
 - [USE_SANITIZER](#USE_SANITIZER)
-***
 
 ## CMAKE_BUILD_TYPE
 
@@ -19,3 +18,13 @@ It can take the following values:
 
 This is identical to [CMAKE_BUILD_TYPE](#CMAKE_BUILD_TYPE). It is a separate option so that third-party software can use `add_subdirectory()` to incorporate liboqs into the build process, and can set the `CMAKE_BUILD_TYPE` for their projects as desired.
 
+## USE_SANITIZER
+
+This has effect when the compiler is Clang and when [CMAKE_BUILD_TYPE](#CMAKE_BUILD_TYPE) is `Debug`. Then, it can take the following values:
+
+- `Address`: This enables Clang's AddressSanitizer
+- `Memory`: This enables Clang's MemorySanitizer
+- `MemoryWithOrigins`: This enables Clang's MemorySanitizer with the added functionality of being able to track origins of uninitialized values
+- `Undefined`: This enables Clang's UndefinedBehaviorSanitizer. Here, the `BLACKLIST_FILE` option can be specified additionally to specify a path to a file listing the entities Clang should ignore
+- `Thread`: This enables Clang's ThreadSanitizer
+- `Leak`: This enables Clang's LeakSanitizer
