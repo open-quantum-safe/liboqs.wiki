@@ -3,7 +3,7 @@
 ## Getting Started
 
 1. [Quickstart](https://github.com/open-quantum-safe/liboqs/blob/master/README.md#quickstart)
-2. Customizing liboqs
+2. [Customizing liboqs](https://github.com/open-quantum-safe/liboqs/wiki/Customizing-liboqs)
 3. Examples
 
 ## Development
