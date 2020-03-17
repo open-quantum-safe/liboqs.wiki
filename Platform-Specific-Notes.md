@@ -8,9 +8,9 @@ This page contains instructions for building liboqs on the following platforms:
 Install the dependencies using pkg_add:
 
 	pkg_add cmake ninja
-	pip3 install pytest
+	pip3 install pytest pytest-xdist
 
-Then proceed with the getting the source and building as you would on the Ubuntu operating system.
+Then proceed the remaining instructions [here](https://github.com/open-quantum-safe/liboqs/blob/master/README.md#linuxmacOS).
 
 # ARM
 
