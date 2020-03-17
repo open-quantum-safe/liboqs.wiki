@@ -11,4 +11,4 @@
 ## Development
 
 - [Coding conventions](https://github.com/open-quantum-safe/liboqs/wiki/Coding-conventions)
-- [Release process](https://github.com/open-quantum-safe/liboqs/wiki/Release-process)
+- [Release process (Under construction)](https://github.com/open-quantum-safe/liboqs/wiki/Release-process-(Under-construction))
