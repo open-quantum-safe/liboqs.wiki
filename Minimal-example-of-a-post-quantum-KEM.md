@@ -1,4 +1,4 @@
-Given below is a small program that performs key encapsulation and decapsulation using the implementation of the Frodo-640-AES post-quantum KEM provided by liboqs. This source is available in [tests/example_kem.c](https://github.com/open-quantum-safe/liboqs/blob/master/tests/example_kem.c).
+Given below is a small program that performs key encapsulation and decapsulation using the implementation of the Frodo-640-AES post-quantum KEM provided by liboqs. The source is available in [tests/example_kem.c](https://github.com/open-quantum-safe/liboqs/blob/master/tests/example_kem.c).
 
 ```C
 /*
@@ -185,7 +185,7 @@ void cleanup_heap(uint8_t *secret_key, uint8_t *shared_secret_e,
 }
 ```
 
-To compile this example in a POSIX-like environment (UNIX/Linux/cygwin etc), first ensure you have built `liboqs`. Then, run
+To compile this example in a POSIX-like environment (UNIX/Linux/cygwin etc), first ensure you have built liboqs. Then:
 
 ```bash
 gcc -I$LIBOQS_DIR/build/include -L$LIBOQS_DIR/build/lib tests/example_kem.c -o example_kem -loqs
@@ -194,4 +194,4 @@ This assumes that:
 
 - `$LIBOQS_DIR` is the top-level directory containing the liboqs source code
 - the `gcc` compiler toolchain is available
-- liboqs was compiled with `FrodoKEM-640-AES` enabled (this is enabled by default).
+- liboqs was compiled with FrodoKEM-640-AES enabled (this is enabled by default).
