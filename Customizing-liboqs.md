@@ -4,6 +4,10 @@ Various options can be passed to cmake during the build file generation process 
 - [CMAKE_BUILD_TYPE](#CMAKE_BUILD_TYPE)
 - [OQS_BUILD_TYPE](#OQS_BUILD_TYPE)
 - [USE_SANITIZER](#USE_SANITIZER)
+- [OQS_KEM_DEFAULT](#OQS_KEM_DEFAULT)
+- [OQS_SIG_DEFAULT](#OQS_SIG_DEFAULT)
+- [OQS_USE_OPENSSL](#OQS_USE_OPENSSL)
+- [OQS_ENABLE_KEM_\<ALG\>](#OQS_ENABLE_KEM_\<ALG\>)
 
 ## CMAKE_BUILD_TYPE
 
@@ -28,3 +32,21 @@ This has effect when the compiler is Clang and when [CMAKE_BUILD_TYPE](#CMAKE_BU
 - `Undefined`: This enables Clang's UndefinedBehaviorSanitizer. Here, the `BLACKLIST_FILE` option can be specified additionally to specify a path to a file listing the entities Clang should ignore
 - `Thread`: This enables Clang's ThreadSanitizer
 - `Leak`: This enables Clang's LeakSanitizer
+
+## OQS_KEM_DEFAULT
+
+liboqs exposes `OQS_KEM_alg_default` as part of it's API. This represents the `default` key-exchange algorithm and can be set at compile-time through the `OQS_KEM_DEFAULT` option. For example: to set the default KEM to Frodo 976 AES, the option `-DOQS_KEM_DEFAULT="OQS_KEM_alg_frodokem_976_aes"` can be passed in. The full list of the possible identifiers that can be specified can be found in [src/kem/kem.h](https://github.com/open-quantum-safe/liboqs/blob/master/src/kem/kem.h).
+
+## OQS_SIG_DEFAULT
+
+liboqs exposes `OQS_SIG_alg_default` as part of it's API. This represents the `default` digital signature algorithm and can be set at compile-time through the `OQS_SIG_DEFAULT` option. For example: to set the default SG to Dilithium 2, the option `-DOQS_SIG_DEFAULT="OQS_SIG_alg_dilithium_2"` can be passed in. The full list of the possible identifiers that can be specified can be found in [src/sig/sig.h](https://github.com/open-quantum-safe/liboqs/blob/master/src/sig/sig.h).
+
+## OQS_USE_OPENSSL
+
+This can be set to `ON` or `OFF`. When `ON`, the further options `OQS_USE_AES_OPENSSL`, `OQS_USE_SHA2_OPENSSL`, and `OQS_USE_SHA3_OPENSSL` are made available and set to `ON` by default: they control whether liboqs uses OpenSSL's AES, SHA-2, and SHA-3 implementations.
+
+When set to `ON`, CMake also scans the filesystem to find a version of OpenSSL that satisfies liboqs' requirements (which happens to be 1.1.1). The `OPENSSL_ROOT_DIR` option can be passed to aid CMake in its search.
+
+## OQS_ENABLE_KEM_\<ALG\>
+
+
