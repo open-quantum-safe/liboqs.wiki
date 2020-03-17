@@ -1,4 +1,4 @@
-Below is a minimal example of a post-quantum key encapsulation implemented in **liboqs**. This source is available in both [nist-branch](https://github.com/open-quantum-safe/liboqs/blob/nist-branch/src/kem/example_kem.c) and [master-branch](https://github.com/open-quantum-safe/liboqs/blob/master/tests/example_kem.c).
+Below is a minimal example of a post-quantum key encapsulation implemented in **liboqs**. This source is available in the [master-branch](https://github.com/open-quantum-safe/liboqs/blob/master/tests/example_kem.c).
 ```C
 /*
  * example_kem.c
@@ -183,27 +183,6 @@ void cleanup_heap(uint8_t *secret_key, uint8_t *shared_secret_e,
 	OQS_KEM_free(kem);
 }
 ```
-**Compiling for nist-branch**
-
-To compile the above example in a POSIX-like environment (UNIX/Linux/cygwin etc), first make sure the `nist-branch` is active:
-```bash
-git checkout nist-branch
-```
-
-If the version of liboqs has the `examples` target for `make` try:
-```bash
-make example_kem
-./example_kem
-```
-
-Alternatively, to compile the example directly, type:
-```bash
-gcc -O2 -Wall -Wextra -I$HOME/liboqs/include -L$HOME/liboqs \
-    example_kem.c -o example_kem -loqs -lm
-````
-This assumes **liboqs** is installed in `$HOME` and that the `gcc` compiler toolchain is available as well (including libmath). It also assumes that the library was compiled with `FrodoKEM-640-AES` enabled (enabled by default). The output will be the executable `example_kem`.
-
-**Compiling for master branch**
 
 To compile the example in a POSIX-like environment (UNIX/Linux/cygwin etc), first ensure `master` branch is active:
 ```bash
