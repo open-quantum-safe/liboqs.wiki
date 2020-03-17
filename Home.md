@@ -1,9 +1,10 @@
-Read more about the Open Quantum Safe project on the project website at [https://openquantumsafe.org/](https://openquantumsafe.org/).
+**liboqs is an open source C library for quantum-safe cryptographic algorithms. It is part of the [Open Quantum Safe](https://openquantumsafe.org/) project**.
 
-## Setup and Use
+## Using liboqs
 
-- [Minimal example of a post-quantum signature (master)](https://github.com/open-quantum-safe/liboqs/wiki/Minimal-example-of-a-post-quantum-signature-in-liboqs-master-branch)
-- [Minimal example of a post-quantum key encapsulation mechanism](https://github.com/open-quantum-safe/liboqs/wiki/Minimal-example-of-a-post-quantum-key-encapsulation-mechanism)
+1. [Quickstart](https://github.com/open-quantum-safe/liboqs/blob/master/README.md#quickstart)
+2. Customizing the build
+3. Examples
 
 ## Development
 
