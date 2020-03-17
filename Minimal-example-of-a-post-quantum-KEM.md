@@ -1,4 +1,5 @@
-Below is a minimal example of a post-quantum key encapsulation implemented in **liboqs**. This source is available in the [master-branch](https://github.com/open-quantum-safe/liboqs/blob/master/tests/example_kem.c).
+Given below is a small program that performs key encapsulation and decapsulation using the implementation of the Frodo-640-AES post-quantum KEM provided by liboqs. This source is available in [tests/example_kem.c](https://github.com/open-quantum-safe/liboqs/blob/master/tests/example_kem.c).
+
 ```C
 /*
  * example_kem.c
@@ -184,14 +185,13 @@ void cleanup_heap(uint8_t *secret_key, uint8_t *shared_secret_e,
 }
 ```
 
-To compile the example in a POSIX-like environment (UNIX/Linux/cygwin etc), first ensure `master` branch is active:
-```bash
-git checkout master
-```
+To compile this example in a POSIX-like environment (UNIX/Linux/cygwin etc), first ensure you have built `liboqs`. Then, run
 
-To compile the example directly for master:
 ```bash
-gcc -O2 -Wall -Wextra -I$HOME/liboqs/include -L$HOME/liboqs \
-    -L$HOME/liboqs/.libs tests/example_kem.c -o example_kem -loqs
+gcc -I$LIBOQS_DIR/build/include -L$LIBOQS_DIR/build/lib tests/example_kem.c -o example_kem -loqs
 ````
-This assumes **liboqs** is installed in `$HOME` in the `liboqs/.libs` dir, and that the `gcc` compiler toolchain is available as well. It also assumes that the library was compiled with `FrodoKEM-640-AES` enabled (enabled by default). The output will be the executable `example_kem`.
+This assumes that:
+
+- `$LIBOQS_DIR` is the top-level directory containing the liboqs source code
+- the `gcc` compiler toolchain is available
+- liboqs was compiled with `FrodoKEM-640-AES` enabled (this is enabled by default).
