@@ -3,6 +3,7 @@ Various options can be passed to cmake during the build file generation process 
 # List of Options  
 - [CMAKE_BUILD_TYPE](#CMAKE_BUILD_TYPE)
 - [OQS_BUILD_TYPE](#OQS_BUILD_TYPE)
+- [BUILD_SHARED_LIBS](#BUILD_SHARED_LIBS)
 - [USE_SANITIZER](#USE_SANITIZER)
 - [OQS_KEM_DEFAULT](#OQS_KEM_DEFAULT)
 - [OQS_SIG_DEFAULT](#OQS_SIG_DEFAULT)
@@ -21,6 +22,10 @@ It can take the following values:
 ## OQS_BUILD_TYPE
 
 This is identical to [CMAKE_BUILD_TYPE](#CMAKE_BUILD_TYPE). It is a separate option so that third-party software can use `add_subdirectory()` to incorporate liboqs into the build process, and can set the `CMAKE_BUILD_TYPE` for their projects as desired.
+
+## BUILD_SHARED_LIBS
+
+Can be set to `ON` or `OFF`. When `ON`, liboqs is built as a shared library. It is `OFF` by default, which means that liboqs is built as a static library by default.
 
 ## USE_SANITIZER
 
