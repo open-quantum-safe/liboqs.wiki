@@ -7,7 +7,7 @@ Various options can be passed to cmake during the build file generation process 
 - [OQS_KEM_DEFAULT](#OQS_KEM_DEFAULT)
 - [OQS_SIG_DEFAULT](#OQS_SIG_DEFAULT)
 - [OQS_USE_OPENSSL](#OQS_USE_OPENSSL)
-- [OQS_ENABLE_KEM_\<ALG\>](#OQS_ENABLE_KEM_\<ALG\>)
+- [OQS_ENABLE_KEM_\<ALG\>/OQS_ENABLE_SIG_\<ALG\>](#OQS_ENABLE_KEM_\<ALG\>/OQS_ENABLE_SIG_\<ALG\>)
 
 ## CMAKE_BUILD_TYPE
 
@@ -47,6 +47,8 @@ This can be set to `ON` or `OFF`. When `ON`, the further options `OQS_USE_AES_OP
 
 When set to `ON`, CMake also scans the filesystem to find a version of OpenSSL that satisfies liboqs' requirements (which happens to be 1.1.1). The `OPENSSL_ROOT_DIR` option can be passed to aid CMake in its search.
 
-## OQS_ENABLE_KEM_\<ALG\>
+## OQS_ENABLE_KEM_\<ALG\>/OQS_ENABLE_SIG_\<ALG\>
+
+This can be set to `ON` or `OFF`, and is `ON` by default. When `OFF`, `<ALG>` and its code are excluded from the build process. When `ON`, further options are enabled whereby individual variants of `<ALG>` can be excluded from the build process. For example, if `OQS_ENABLE_KEM_BIKE` is set to `ON`, the options `OQS_ENABLE_KEM_bike1_l1_cpa`, `OQS_ENABLE_KEM_bike1_l1_fo`, `OQS_ENABLE_KEM_bike1_l3_cpa`, `OQS_ENABLE_KEM_bike1_l3_fo` are made available (and are set to be `ON` by default). For a full list of such options and their default values, consult [.CMake/alg_support.cmake](https://github.com/open-quantum-safe/liboqs/blob/master/.CMake/alg_support.cmake).
 
 
