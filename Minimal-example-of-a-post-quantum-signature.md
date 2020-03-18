@@ -1,4 +1,4 @@
-Given below is a small program that performs key encapsulation and decapsulation using the implementation of the Dilithium-2 post-quantum signature provided by liboqs. The source is available in [tests/example_sig.c](https://github.com/open-quantum-safe/liboqs/blob/master/tests/example_sig.c).
+Given below is a small program that performs signature generation and verification using the implementation of the Dilithium-2 post-quantum signature provided by liboqs. The source is available in [tests/example_sig.c](https://github.com/open-quantum-safe/liboqs/blob/master/tests/example_sig.c). 
 
 ```C
 /*
@@ -170,13 +170,11 @@ void cleanup_heap(uint8_t *public_key, uint8_t *secret_key,
 	OQS_SIG_free(sig);
 }
 ```
-To compile this example in a POSIX-like environment (UNIX/Linux/cygwin etc), first ensure you have built liboqs. Then:
+
+To compile this example in a POSIX-like environment (UNIX/Linux/cygwin etc.), first ensure you've built liboqs with Dilithium-2 enabled (which is the case by default). Then, from the top-level directory of liboqs, run:
 
 ```bash
-gcc -I$LIBOQS_DIR/build/include -L$LIBOQS_DIR/build/lib tests/example_sig.c -o example_sig -loqs
+$CC -Ibuild/include -Lbuild/lib tests/example_sig.c -o example_sig -loqs
 ````
-This assumes that:
 
-- `$LIBOQS_DIR` is the top-level directory containing the liboqs source code
-- the `gcc` compiler toolchain is available
-- liboqs was compiled with Dilithium 2 enabled (this is enabled by default).
+where `$CC` denotes your compiler of choice.
