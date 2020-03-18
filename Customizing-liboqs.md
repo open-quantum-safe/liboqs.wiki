@@ -1,4 +1,4 @@
-The following options can be passed to CMake before the build file generation process to customize the way liboqs is built:
+The following options can be passed to CMake before the build file generation process to customize the way liboqs is built. The syntax for doing so is: `cmake .. [ARGS] [-D<OPTION_NAME>=<OPTION_VALUE>]...`, where `<OPTON_NAME>` is:
 
 - [CMAKE_BUILD_TYPE](#CMAKE_BUILD_TYPE)
 - [OQS_BUILD_TYPE](#OQS_BUILD_TYPE)
