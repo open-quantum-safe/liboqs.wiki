@@ -185,13 +185,10 @@ void cleanup_heap(uint8_t *secret_key, uint8_t *shared_secret_e,
 }
 ```
 
-To compile this example in a POSIX-like environment (UNIX/Linux/cygwin etc), first ensure you have built liboqs. Then:
+To compile this example in a POSIX-like environment (UNIX/Linux/cygwin etc.), first ensure you've built liboqs with FrodoKEM-640-AES enabled (which is the case by default). Then, run:
 
 ```bash
-gcc -I$LIBOQS_DIR/build/include -L$LIBOQS_DIR/build/lib tests/example_kem.c -o example_kem -loqs
+$CC -I$LIBOQS_DIR/build/include -L$LIBOQS_DIR/build/lib tests/example_kem.c -o example_kem -loqs
 ````
-This assumes that:
 
-- `$LIBOQS_DIR` is the top-level directory containing the liboqs source code
-- the `gcc` compiler toolchain is available
-- liboqs was compiled with FrodoKEM-640-AES enabled (this is enabled by default).
+where `$CC` is your compiler of choice, and `$LIBOQS_DIR` is the top-level directory of the liboqs source code.
