@@ -1,13 +1,18 @@
 The following options can be passed to CMake before the build file generation process to customize the way liboqs is built. The syntax for doing so is: `cmake .. [ARGS] [-D<OPTION_NAME>=<OPTION_VALUE>]...`, where `<OPTON_NAME>` is:
 
-- [CMAKE_BUILD_TYPE](#CMAKE_BUILD_TYPE)
-- [OQS_BUILD_TYPE](#OQS_BUILD_TYPE)
 - [BUILD_SHARED_LIBS](#BUILD_SHARED_LIBS)
-- [USE_SANITIZER](#USE_SANITIZER)
+- [CMAKE_BUILD_TYPE](#CMAKE_BUILD_TYPE)
+- [CMAKE_INSTALL_PREFIX](#CMAKE_INSTALL_PREFIX)
+- [OQS_BUILD_TYPE](#OQS_BUILD_TYPE)
+- [OQS_ENABLE_KEM_\<ALG\>/OQS_ENABLE_SIG_\<ALG\>](#OQS_ENABLE_KEM_\<ALG\>/OQS_ENABLE_SIG_\<ALG\>)
 - [OQS_KEM_DEFAULT](#OQS_KEM_DEFAULT)
 - [OQS_SIG_DEFAULT](#OQS_SIG_DEFAULT)
 - [OQS_USE_OPENSSL](#OQS_USE_OPENSSL)
-- [OQS_ENABLE_KEM_\<ALG\>/OQS_ENABLE_SIG_\<ALG\>](#OQS_ENABLE_KEM_\<ALG\>/OQS_ENABLE_SIG_\<ALG\>)
+- [USE_SANITIZER](#USE_SANITIZER)
+
+## BUILD_SHARED_LIBS
+
+Can be set to `ON` or `OFF`. When `ON`, liboqs is built as a shared library. It is `OFF` by default, which means liboqs is built as a static library by default.
 
 ## CMAKE_BUILD_TYPE
 
@@ -18,24 +23,21 @@ Can be set to the following values:
 - `Optimized`: This compiles the code with all compiler flags used in the `Generic` build type and  `-march=native` to enable the use of CPU extensions. The resulting binary will not be portable. **This value only has effect when the compiler is GCC or Clang**
 - `Dependency`: This is for third-party software built using CMake that consumes liboqs as a dependency. If specified, only the library is built, and targets such as `run_tests` and `gen_docs` are not made available to the build system. This can prevent name collisions, for example, when `add_subdirectory()` is used to incorporate liboqs into the build system
 
+## CMAKE_INSTALL_PREFIX
+
+See the [CMake documentation](https://cmake.org/cmake/help/latest/variable/CMAKE_INSTALL_PREFIX.html).
+
 ## OQS_BUILD_TYPE
 
 This is identical to [CMAKE_BUILD_TYPE](#CMAKE_BUILD_TYPE). It is a separate option so that third-party software (using CMake as their build system) can use `add_subdirectory()` to incorporate liboqs into the build process and can set the `CMAKE_BUILD_TYPE` for their projects as desired.
 
-## BUILD_SHARED_LIBS
+## OQS_ENABLE_KEM_\<ALG\>/OQS_ENABLE_SIG_\<ALG\>
 
-Can be set to `ON` or `OFF`. When `ON`, liboqs is built as a shared library. It is `OFF` by default, which means liboqs is built as a static library by default.
+This can be set to `ON` or `OFF`, and is `ON` by default. When `OFF`, `<ALG>` and its code are excluded from the build process. When `ON`, made available are additional options whereby individual variants of `<ALG>` can be excluded from the build process. 
 
-## USE_SANITIZER
+For example: if `OQS_ENABLE_KEM_BIKE` is set to `ON`, the options `OQS_ENABLE_KEM_bike1_l1_cpa`, `OQS_ENABLE_KEM_bike1_l1_fo`, `OQS_ENABLE_KEM_bike1_l3_cpa`, `OQS_ENABLE_KEM_bike1_l3_fo` are made available (and are set to be `ON` by default). 
 
-This has effect when the compiler is Clang and when [CMAKE_BUILD_TYPE](#CMAKE_BUILD_TYPE) is `Debug`. Then, it can be set to:
-
-- `Address`: This enables Clang's `AddressSanitizer`
-- `Memory`: This enables Clang's `MemorySanitizer`
-- `MemoryWithOrigins`: This enables Clang's `MemorySanitizer` with the added functionality of being able to track the origins of uninitialized values
-- `Undefined`: This enables Clang's `UndefinedBehaviorSanitizer`. The `BLACKLIST_FILE` option can be additionally set to a path to a file listing the entities Clang should ignore.
-- `Thread`: This enables Clang's `ThreadSanitizer`
-- `Leak`: This enables Clang's `LeakSanitizer`
+For a full list of such options and their default values, consult [.CMake/alg_support.cmake](https://github.com/open-quantum-safe/liboqs/blob/master/.CMake/alg_support.cmake).
 
 ## OQS_KEM_DEFAULT
 
@@ -55,12 +57,13 @@ This can be set to `ON` or `OFF`. When `ON`, the additional options `OQS_USE_AES
 
 When this is `ON`, CMake also scans the filesystem to find the minimum version of OpenSSL required by liboqs (which happens to be 1.1.1). The `OPENSSL_ROOT_DIR` option can be set to aid CMake in its search.
 
-## OQS_ENABLE_KEM_\<ALG\>/OQS_ENABLE_SIG_\<ALG\>
+## USE_SANITIZER
 
-This can be set to `ON` or `OFF`, and is `ON` by default. When `OFF`, `<ALG>` and its code are excluded from the build process. When `ON`, made available are additional options whereby individual variants of `<ALG>` can be excluded from the build process. 
+This has effect when the compiler is Clang and when [CMAKE_BUILD_TYPE](#CMAKE_BUILD_TYPE) is `Debug`. Then, it can be set to:
 
-For example: if `OQS_ENABLE_KEM_BIKE` is set to `ON`, the options `OQS_ENABLE_KEM_bike1_l1_cpa`, `OQS_ENABLE_KEM_bike1_l1_fo`, `OQS_ENABLE_KEM_bike1_l3_cpa`, `OQS_ENABLE_KEM_bike1_l3_fo` are made available (and are set to be `ON` by default). 
-
-For a full list of such options and their default values, consult [.CMake/alg_support.cmake](https://github.com/open-quantum-safe/liboqs/blob/master/.CMake/alg_support.cmake).
-
-
+- `Address`: This enables Clang's `AddressSanitizer`
+- `Memory`: This enables Clang's `MemorySanitizer`
+- `MemoryWithOrigins`: This enables Clang's `MemorySanitizer` with the added functionality of being able to track the origins of uninitialized values
+- `Undefined`: This enables Clang's `UndefinedBehaviorSanitizer`. The `BLACKLIST_FILE` option can be additionally set to a path to a file listing the entities Clang should ignore.
+- `Thread`: This enables Clang's `ThreadSanitizer`
+- `Leak`: This enables Clang's `LeakSanitizer`
