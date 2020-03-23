@@ -2,7 +2,7 @@
 
 ## Getting Started
 
-1. Start with the [quick start section of the README](https://github.com/open-quantum-safe/liboqs/blob/master/README.md#quickstart). If that page does not mention your desired target platform, [this one on compiling on alternate platforms](https://github.com/open-quantum-safe/liboqs/wiki/Platform-Specific-Notes) might.
+1. Start with the [quick start section of the README](https://github.com/open-quantum-safe/liboqs/blob/master/README.md#quickstart). If that page does not mention your desired target platform, [this one on compiling on alternate platforms](https://github.com/open-quantum-safe/liboqs/wiki/Platform-specific-notes-for-building-liboqs) might.
 
 2. Note that [various options](https://github.com/open-quantum-safe/liboqs/wiki/Customizing-liboqs) can be passed to CMake to customize liboqs.
 
