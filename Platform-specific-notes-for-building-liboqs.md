@@ -22,21 +22,21 @@ Then proceed with the remaining instructions [here](https://github.com/open-quan
 Using the mingw64.exe shell:
 ```bash
 pacman -S git \
-mingw-w64-x86_64-cmake \
-mingw-w64-x86_64-ninja \
-mingw-w64-x86_64-python-pytest \
-mingw-w64-x86_64-python-pytest-xdist \
-mingw-w64-x86_64-toolchain
+          mingw-w64-x86_64-cmake \
+          mingw-w64-x86_64-ninja \
+          mingw-w64-x86_64-python-pytest \
+          mingw-w64-x86_64-python-pytest-xdist \
+          mingw-w64-x86_64-toolchain
 ```
 #### 32 bit
 Using mingw32.exe shell:
 ```bash
 pacman -S git \
-mingw-w64-i686-cmake \
-mingw-w64-i686-ninja \
-mingw-w64-i686-python-pytest \
-mingw-w64-i686-python-pytest-xdist \
-mingw-w64-i686-toolchain
+          mingw-w64-i686-cmake \
+          mingw-w64-i686-ninja \
+          mingw-w64-i686-python-pytest \
+          mingw-w64-i686-python-pytest-xdist \
+          mingw-w64-i686-toolchain
 ```
 and continue according to [paragraph 2](https://github.com/open-quantum-safe/liboqs#linuxmacos) of the quick-start instructions for building liboqs.
 
@@ -62,10 +62,10 @@ At present, there is a known bug involving running qTESLA on ARM: see issue [#57
 2. Install required components:
 ```bash
 pacman -S git \
-mingw-w64-cmake \
-mingw-w64-openssl \
-mingw-w64-toolchain \
-ninja
+          mingw-w64-cmake \
+          mingw-w64-openssl \
+          mingw-w64-toolchain \
+          ninja
 ```
 
 3. Get the source:
