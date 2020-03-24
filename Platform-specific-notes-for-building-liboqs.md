@@ -1,6 +1,7 @@
 - [OpenBSD](#openbsd)
 - [Building on Windows using MSYS2 and Mingw](#building-on-windows-using-MSYS2-and-Mingw)
 - [Cross-compiling on Linux for ARM](#cross-compiling-on-linux-for-ARM)
+- [Cross-compiling on Debian/Ubuntu Linux for Windows](#cross-compiling-on-debianubuntu-linux-for-windows)
 - [Cross-compiling on Arch Linux for Windows](#cross-compiling-on-arch-linux-for-windows)
 
 # OpenBSD
@@ -49,11 +50,22 @@ For example, to cross compile for a Raspberry Pi on an x86-64 Ubuntu Bionic mach
 ```bash
 apt install gcc-8-arm-linux-gnueabihf
 mkdir build && cd build
-cmake -GNinja -DCMAKE_TOOLCHAIN_FILE=../.CMake/toolchain-rasppi.cmake -DUSE_OPENSSL=OFF ..
+cmake -GNinja -DCMAKE_TOOLCHAIN_FILE=../.CMake/toolchain_rasppi.cmake -DUSE_OPENSSL=OFF ..
 ninja
 ````
 
 At present, there is a known bug involving running qTESLA on ARM: see issue [#578](https://github.com/open-quantum-safe/liboqs/issues/578).
+
+# Cross-compiling on Debian/Ubuntu Linux for Windows
+
+Binaries for Windows AMD64 can be cross-compiled on Linux.  In order to do so, you need to supply CMake with an appropriate [toolchain](https://cmake.org/cmake/help/latest/manual/cmake-toolchains.7.html) file.  The following example shows how to use the toolchain for Windows AMD64 compilation.  The subsequent section shows how build using a different approach.
+
+```bash
+apt install gcc-mingw-w64
+mkdir build && cd build
+cmake -GNinja -DCMAKE_TOOLCHAIN_FILE=../.CMake/toolchain_windows-amd64.cmake ..
+ninja
+```
 
 # Cross-compiling on Arch Linux for Windows
 
