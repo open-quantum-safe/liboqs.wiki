@@ -50,7 +50,7 @@ For example, to cross compile for a Raspberry Pi on an x86-64 Ubuntu Bionic mach
 ```bash
 apt install gcc-8-arm-linux-gnueabihf
 mkdir build && cd build
-cmake -GNinja -DCMAKE_TOOLCHAIN_FILE=../.CMake/toolchain_rasppi.cmake -DUSE_OPENSSL=OFF ..
+cmake -GNinja -DCMAKE_TOOLCHAIN_FILE=../.CMake/toolchain_rasppi.cmake -DOQS_USE_OPENSSL=OFF ..
 ninja
 ````
 
