@@ -3,11 +3,13 @@ The following options can be passed to CMake before the build file generation pr
 - [BUILD_SHARED_LIBS](#BUILD_SHARED_LIBS)
 - [CMAKE_BUILD_TYPE](#CMAKE_BUILD_TYPE)
 - [CMAKE_INSTALL_PREFIX](#CMAKE_INSTALL_PREFIX)
-- [OQS_BUILD_TYPE](#OQS_BUILD_TYPE)
+- [OQS_BUILD_TESTS](#OQS_BUILD_TESTS)
 - [OQS_ENABLE_KEM_\<ALG\>/OQS_ENABLE_SIG_\<ALG\>](#OQS_ENABLE_KEM_\<ALG\>/OQS_ENABLE_SIG_\<ALG\>)
 - [OQS_KEM_DEFAULT](#OQS_KEM_DEFAULT)
+- [OQS_PORTABLE_BUILD](#OQS_PORTABLE_BUILD)
 - [OQS_SIG_DEFAULT](#OQS_SIG_DEFAULT)
 - [OQS_USE_OPENSSL](#OQS_USE_OPENSSL)
+- [OQS_USE_CPU_EXTENSIONS](#OQS_USE_CPU_EXTENSIONS)
 - [USE_SANITIZER](#USE_SANITIZER)
 
 ## BUILD_SHARED_LIBS
@@ -19,17 +21,12 @@ Can be set to `ON` or `OFF`. When `ON`, liboqs is built as a shared library. It 
 Can be set to the following values:
 
 - `Debug`: This turns off all compiler optimizations and produces debugging information. When the compiler is Clang, the [USE_SANITIZER](#USE_SANITIZER) option can also be specified to enable a Clang sanitizer. **This value only has effect when the compiler is GCC or Clang**
-- `Generic`: This compiles code at the `O3` optimization level, and sets other compiler flags that reduce the size of the binary. Since their detection is not done during runtime, CPU extensions such as AVX2, SSE, etc., are **not** enabled so as to preserve portability. **This value only has effect when the compiler is GCC or Clang**
-- `Optimized`: This compiles the code with all compiler flags used in the `Generic` build type and  `-march=native` to enable the use of CPU extensions. The resulting binary will not be portable. **This value only has effect when the compiler is GCC or Clang**
-- `Dependency`: This is for third-party software built using CMake that consumes liboqs as a dependency. If specified, only the library is built, and targets such as `run_tests` and `gen_docs` are not made available to the build system. This can prevent name collisions, for example, when `add_subdirectory()` is used to incorporate liboqs into the build system
+
+- `Release`: This compiles code at the `O3` optimization level, and sets other compiler flags that reduce the size of the binary.
 
 ## CMAKE_INSTALL_PREFIX
 
 See the [CMake documentation](https://cmake.org/cmake/help/latest/variable/CMAKE_INSTALL_PREFIX.html).
-
-## OQS_BUILD_TYPE
-
-This is identical to [CMAKE_BUILD_TYPE](#CMAKE_BUILD_TYPE). It is a separate option so that third-party software (using CMake as their build system) can use `add_subdirectory()` to incorporate liboqs into the build process and can set the `CMAKE_BUILD_TYPE` for their projects as desired.
 
 ## OQS_ENABLE_KEM_\<ALG\>/OQS_ENABLE_SIG_\<ALG\>
 
@@ -39,11 +36,21 @@ For example: if `OQS_ENABLE_KEM_BIKE` is set to `ON`, the options `OQS_ENABLE_KE
 
 For a full list of such options and their default values, consult [.CMake/alg_support.cmake](https://github.com/open-quantum-safe/liboqs/blob/master/.CMake/alg_support.cmake).
 
+## OQS_BUILD_TESTS
+
+Can be `ON` or `OFF`. When `OFF`, the `tests` directory is excluded from the build.
+
 ## OQS_KEM_DEFAULT
 
 `OQS_KEM_alg_default` is an identifier exposed by the liboqs API that can be used to refer to a "default" key-exchange algorithm; it can be set at compile-time through the `OQS_KEM_DEFAULT` option. For example: to set the default key-exchange algorithm to `FrodoKEM-640-AES`, the option `-DOQS_KEM_DEFAULT="OQS_KEM_alg_frodokem_640_aes"` can be passed to CMake. 
 
 A full list of identifiers that can assigned to `OQS_KEM_DEFAULT` is found in [src/kem/kem.h](https://github.com/open-quantum-safe/liboqs/blob/master/src/kem/kem.h).
+
+## OQS_PORTABLE_BUILD
+
+Can be `ON` or `OFF`. When `ON`, the resulting binary can run on any CPU having the same architecture as the CPU on which the binary was built. 
+
+This means that if [OQS_USE_CPU_EXTENSIONS](#OQS_USE_CPU_EXTENSIONS) is `ON`, code using CPU extensions (like SSE3 or AVX2) is included only in those places where runtime CPU extension detection and function dispatch is performed (thereby ensuring portability).
 
 ## OQS_SIG_DEFAULT
 
@@ -56,6 +63,12 @@ A full list of identifiers that can assigned to `OQS_SIG_DEFAULT` is found in [s
 This can be set to `ON` or `OFF`. When `ON`, the additional options `OQS_USE_AES_OPENSSL`, `OQS_USE_SHA2_OPENSSL`, and `OQS_USE_SHA3_OPENSSL` are made available and are set to `ON` by default: they control whether liboqs uses OpenSSL's AES, SHA-2, and SHA-3 implementations.
 
 When this is `ON`, CMake also scans the filesystem to find the minimum version of OpenSSL required by liboqs (which happens to be 1.1.1). The `OPENSSL_ROOT_DIR` option can be set to aid CMake in its search.
+
+## OQS_USE_CPU_EXTENSIONS
+
+Can be set to `ON` or `OFF`. When `ON`, code that uses CPU-specific extensions is included in the build.
+
+If [OQS_PORTABLE_BUILD](#OQS_PORTABLE_BUILD) is `ON`, code using CPU-specific extensions (like SSE3 or AVX2) is included only in those places where runtime CPU extension detection and function dispatch is performed (thereby ensuring portability).
 
 ## USE_SANITIZER
 
