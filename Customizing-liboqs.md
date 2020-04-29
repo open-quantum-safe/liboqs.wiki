@@ -3,7 +3,7 @@ The following options can be passed to CMake before the build file generation pr
 - [BUILD_SHARED_LIBS](#BUILD_SHARED_LIBS)
 - [CMAKE_BUILD_TYPE](#CMAKE_BUILD_TYPE)
 - [CMAKE_INSTALL_PREFIX](#CMAKE_INSTALL_PREFIX)
-- [OQS_BUILD_TESTS](#OQS_BUILD_TESTS)
+- [OQS_BUILD_ONLY_LIB](#OQS_BUILD_ONLY_LIB)
 - [OQS_ENABLE_KEM_\<ALG\>/OQS_ENABLE_SIG_\<ALG\>](#OQS_ENABLE_KEM_\<ALG\>/OQS_ENABLE_SIG_\<ALG\>)
 - [OQS_KEM_DEFAULT](#OQS_KEM_DEFAULT)
 - [OQS_PORTABLE_BUILD](#OQS_PORTABLE_BUILD)
@@ -36,9 +36,9 @@ For example: if `OQS_ENABLE_KEM_BIKE` is set to `ON`, the options `OQS_ENABLE_KE
 
 For a full list of such options and their default values, consult [.CMake/alg_support.cmake](https://github.com/open-quantum-safe/liboqs/blob/master/.CMake/alg_support.cmake).
 
-## OQS_BUILD_TESTS
+## OQS_BUILD_ONLY_LIB
 
-Can be `ON` or `OFF`. When `OFF`, the `tests` directory is excluded from the build.
+Can be `ON` or `OFF`. When `ON`, only liboqs is built, and all the targets: `run_tests`, `gen_docs`, and `prettyprint` are excluded from the build system.
 
 ## OQS_KEM_DEFAULT
 
@@ -69,6 +69,8 @@ When this is `ON`, CMake also scans the filesystem to find the minimum version o
 Can be set to `ON` or `OFF`. When `ON`, code that uses CPU-specific extensions is included in the build.
 
 If [OQS_PORTABLE_BUILD](#OQS_PORTABLE_BUILD) is `ON`, code using CPU-specific extensions (like SSE3 or AVX2) is included only in those places where runtime CPU extension detection and function dispatch is performed (thereby ensuring portability).
+
+This only has effect when the compiler is either GCC or Clang.
 
 ## USE_SANITIZER
 
