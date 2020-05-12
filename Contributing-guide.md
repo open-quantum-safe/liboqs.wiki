@@ -11,7 +11,7 @@ All submissions must meet acceptance criteria given below. Algorithms may be rem
 	- **Operating systems:** The code must build on Linux, macOS, and Windows.
 	- **Architecture:** The code must build at least on x86 and x64.  Build targets are available for various processor-specific features.
 - **Source code requirements:**
-	- **License:** Source code licensed under the MIT License, the BSD license, or in the public domain can be directly incorporated into the repository.  GPL code will not be included in the repository.
+	- **License:** Source code licensed under the MIT License, the BSD license, or in the public domain can be directly incorporated into the repository.  GPL code will not be included in the repository.  * All files (except those in `external` or `pqclean` directories) must include a machine-readable `SPDX-License-Identifier` header in a comment, as described by https://spdx.org/ids.
 	- **Code quality:** The source code must meet the following quality checks, some of which are enforced by our continuous integration system:
 		- Public API functions must be documented with appropriate Doxygen comments.
 		- Source code must be formatted in accordance with our formatting requirements (`make prettyprint`).
