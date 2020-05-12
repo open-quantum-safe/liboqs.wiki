@@ -48,3 +48,5 @@ if (ret == OQS_SUCCESS) { ... }
 * Inline documentation in `.c` and `.h` files is done using [Doxygen](http://doxygen.org/).
 
 * Public APIs must be documented using Doxygen.
+
+* All files (except those in `external` or `pqclean` directories) must include a machine-readable `SPDX-License-Identifier` header in a comment, as described by https://spdx.org/ids
