@@ -12,13 +12,15 @@
 
 ## Compilation and warnings
 
-* We use C11. At the very least, the code should compile cleanly—without warnings—with the compiler flags [listed here](https://github.com/open-quantum-safe/liboqs/blob/master/.CMake/compiler_flags.cmake)
+* We use C11. At the very least, the code should compile cleanly—without warnings—with the compiler flags [listed here](https://github.com/open-quantum-safe/liboqs/blob/master/.CMake/compiler_opts.cmake).
 
 ## Security
 
 * Memory involving secrets (secret keys, derived shared secrets) should be explicitly zeroed-out once it is no longer required.  `OQS_MEM_cleanse` should be used to zero-out memory on the stack; `OQS_MEM_secure_free` should be used to zero-out and deallocate memory on the heap.  Note that you should use one of these two instead of directly calling `memset` or `bzero`: an optimizing compiler may optimize out the seemingly "unnecessary" call to be `memset` or `bzero`, whereas we have taken steps in our two functions to prevent that from happening.
 
 * Memory access patterns and runtime should be independent of secret data (i.e., "constant time").
+
+* Code must pass clang's AddressSanitizer, which is run on nightly builds.
 
 ## Return values from functions
 
