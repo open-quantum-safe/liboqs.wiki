@@ -54,11 +54,9 @@ cmake -GNinja -DCMAKE_TOOLCHAIN_FILE=../.CMake/toolchain_rasppi.cmake -DOQS_USE_
 ninja
 ````
 
-At present, there is a known bug involving running qTESLA on ARM: see issue [#578](https://github.com/open-quantum-safe/liboqs/issues/578).
-
 # Cross-compiling on Debian/Ubuntu Linux for Windows
 
-Binaries for Windows AMD64 can be cross-compiled on Linux.  In order to do so, you need to supply CMake with an appropriate [toolchain](https://cmake.org/cmake/help/latest/manual/cmake-toolchains.7.html) file.  The following example shows how to use the toolchain for Windows AMD64 compilation.  The subsequent section shows how build using a different approach.
+Binaries for Windows AMD64 can be cross-compiled on Linux.  In order to do so, you need to supply CMake with an appropriate [toolchain](https://cmake.org/cmake/help/latest/manual/cmake-toolchains.7.html) file.  The following example shows how to use the toolchain for Windows AMD64 compilation.  The subsequent section shows how to build using a different approach.
 
 ```bash
 apt install gcc-mingw-w64
