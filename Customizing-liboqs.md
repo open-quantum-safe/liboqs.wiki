@@ -68,7 +68,7 @@ When this is `ON`, CMake also scans the filesystem to find the minimum version o
 
 Can be set to `ON` or `OFF`. When `ON`, code that uses CPU-specific extensions is included in the build.
 
-If [OQS_PORTABLE_BUILD](#OQS_PORTABLE_BUILD) is `ON`, code using CPU-specific extensions (like SSE3 or AVX2) is included only in those places where runtime CPU extension detection and function dispatch is performed (thereby ensuring portability).
+If [OQS_PORTABLE_BUILD](#OQS_PORTABLE_BUILD) is `ON`, code using CPU-specific extensions (like SSE3 or AVX2) is included only in those places where runtime CPU extension detection and function dispatch is performed (thereby ensuring portability). In consequence algorithms without such function dispatch may run slower if both OQS_PORTABLE_BUILD and OQS_USE_CPU_EXTENSIONS are set.
 
 This only has effect when the compiler is either GCC or Clang.
 
