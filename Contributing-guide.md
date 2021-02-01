@@ -8,13 +8,12 @@ All submissions must meet acceptance criteria given below. Algorithms may be rem
 	- KEMs can be IND-CPA or IND-CCA-secure, at any NIST security level.
 	- Signature schemes can be EUF-CMA-secure, at any NIST security level.
 - **Targets**:
-	- **Operating systems:** The code must build on Linux, macOS, and Windows.
+	- **Operating systems:** The code must build at least on Linux (x86_64). Optimizations and other operating systems may be supported and must be suitably registered for each algorithm in https://github.com/open-quantum-safe/liboqs/blob/main/.CMake/alg_support.cmake
 	- **Architecture:** The code must build at least on x86 and x64.  Build targets are available for various processor-specific features.
 - **Source code requirements:**
 	- **License:** Source code licensed under the MIT License, the BSD license, or in the public domain can be directly incorporated into the repository.  GPL code will not be included in the repository.  All files (except those in `external` or `pqclean` directories) must include a machine-readable `SPDX-License-Identifier` header in a comment, as described by https://spdx.org/ids.
 	- **Code quality:** The source code must meet the following quality checks, some of which are enforced by our continuous integration system:
 		- Public API functions must be documented with appropriate Doxygen comments.
-		- Source code must be formatted in accordance with our formatting requirements (`make prettyprint`).
 		- All secrets in memory must be zero'ed out before being deallocated/released using our `OQS_MEM_*` functions.
 		- Exported symbols must be namespaced.
 		- We will periodically run static analysis other analysis tools to identify additional potential flaws.
@@ -27,6 +26,18 @@ The goals and acceptance criteria for new algorithms on liboqs master branch are
 To discuss the contribution of a new algorithm to liboqs master branch, please contact [Douglas Stebila](https://www.douglas.stebila.ca/about/contact/) or post an issue on GitHub for discussion.
 
 Additional information, including coding conventions, can be found on the [wiki](https://github.com/open-quantum-safe/liboqs/wiki).
+
+## Contributing common code
+
+Various functions of common utility, e.g., for testing and code re-use, are provided in the `src/common` directory. Most notably these are different random number generators, AES implementation(s), SHA-3 implementation(s) and OpenSSL shims.
+
+- **Targets**:
+	- **Operating systems:** Common code must build at least on Linux, Windows and macOS (x86_64). 
+	- **Architecture:** The code must build at least on x86 and x64.  Build targets are available for various further processor-specific features.
+- **Source code requirements:**
+	- **License:** Source code licensed under the MIT License, the BSD license, or in the public domain can be directly incorporated into the repository.  GPL code will not be included in the repository.  All files (except those in `external` or `pqclean` directories) must include a machine-readable `SPDX-License-Identifier` header in a comment, as described by https://spdx.org/ids.
+	- **Code quality:** Source code contributed to OQS common code must be formatted in accordance with our formatting requirements. Non-OQS core code is any code not originally created in this repository but only imported manually or automatically, such as specific quantum-safe algorithms. Adherence to our formatting requirements is successfully tested by executing `./tests/run_astyle.sh` in the liboqs project root folder without "Formatting" statements returned. Passing this test is a prerequisite for successful CI.
+- **Maintenance**: We hope the contributor will intend to help update the implementation in liboqs as the algorithm evolves or as we make enhancements to the library.
 
 ## Contributing other enhancements
 
@@ -54,15 +65,17 @@ If you have some improvements to an algorithm, are interested in getting liboqs 
 
 liboqs is licensed primarily under the MIT License.  Submissions to liboqs master branch must be under the MIT License, a compatible license, or in the public domain.
 
-## Testing
+## Continuous Integration (CI) Testing
 
 Builds are tested using continuous integration systems as follows:
 
 - macOS 10.15.1 (Xcode 11.3) using CircleCI
 - Ubuntu 18.04 (Bionic), with gcc-7, gcc-8, and clang-9, on x86_64 using CircleCI
 - Debian 10 (Buster), with gcc-8.3.0, on amd64, ARMv8 (arm64), ARMv7 (armhf, armel) using CircleCI
-- Centos 7 and 8 with gcc on amd64 using CircleCI
+- Centos 8 with gcc on amd64 using CircleCI
 - Windows Server 2019, with Visual Studio 2019 and Msys2, on x86_64 using AppVeyor
+
+Normal pull requests (PRs) must have all CI tests pass. Non-standard PRs must explain the reasons for breaking CI as well as a plan how to get CI to work again.
 
 You can locally run most of the integration tests that CircleCI runs.  First, you need to install CircleCI's local command line interface as indicated in the [installation instructions](https://circleci.com/docs/2.0/local-cli/).  Then:
 
