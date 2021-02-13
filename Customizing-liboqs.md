@@ -6,6 +6,7 @@ The following options can be passed to CMake before the build file generation pr
 - [OQS_BUILD_ONLY_LIB](#OQS_BUILD_ONLY_LIB)
 - [OQS_ENABLE_KEM_\<ALG\>/OQS_ENABLE_SIG_\<ALG\>](#OQS_ENABLE_KEM_\<ALG\>/OQS_ENABLE_SIG_\<ALG\>)
 - [OQS_KEM_DEFAULT](#OQS_KEM_DEFAULT)
+- [OQS_MINIMAL_BUILD](#OQS_MINIMAL_BUILD)
 - [OQS_PORTABLE_BUILD](#OQS_PORTABLE_BUILD)
 - [OQS_SIG_DEFAULT](#OQS_SIG_DEFAULT)
 - [OQS_USE_OPENSSL](#OQS_USE_OPENSSL)
@@ -45,6 +46,10 @@ Can be `ON` or `OFF`. When `ON`, only liboqs is built, and all the targets: `run
 `OQS_KEM_alg_default` is an identifier exposed by the liboqs API that can be used to refer to a "default" key-exchange algorithm; it can be set at compile-time through the `OQS_KEM_DEFAULT` option. For example: to set the default key-exchange algorithm to `FrodoKEM-640-AES`, the option `-DOQS_KEM_DEFAULT="OQS_KEM_alg_frodokem_640_aes"` can be passed to CMake. 
 
 A full list of identifiers that can assigned to `OQS_KEM_DEFAULT` is found in [src/kem/kem.h](https://github.com/open-quantum-safe/liboqs/blob/master/src/kem/kem.h).
+
+## OQS_MINIMAL_BUILD
+
+Can be `ON` or `OFF`. Default is `OFF`. When `ON`, liboqs is built only with the default KEM and SIG algorithms (as can be set with [OQS_KEM_DEFAULT](#OQS_KEM_DEFAULT) and [OQS_SIG_DEFAULT](#OQS_SIG_DEFAULT), respectively) and thus delivers a very small library/executable.
 
 ## OQS_PORTABLE_BUILD
 
