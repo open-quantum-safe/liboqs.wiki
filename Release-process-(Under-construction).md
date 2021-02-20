@@ -2,3 +2,15 @@ The following files are to be updated
 
 - The top-level `CMakeLists.txt`: Update the `OQS_VERSION_TEXT` variable. 
 - `RELEASE.md` - Update version number, fill in text
+
+After a release candidate passed all internal and downstream project tests, downstream projects should also be tagged, too.
+
+Docker images resulting from the build in `oqs-demos` should be tagged to the same version number as `liboqs` as and when they have been built and deployed by the CCI automation. Sample command: `docker tag openquantumsafe/curl:latest openquantumsafe/curl:0.5`.
+
+Subsequent a successful new release, follow [the documentation at oqs-demos/nginx/fulltest](https://github.com/open-quantum-safe/oqs-demos/tree/main/nginx/fulltest) to install a new interop test server. Possible procedure:
+- Update version tags of `liboqs` and `oqs-openssl` in `build-ubuntu.sh`
+- build server and certificates
+- deploy to actual server
+All three steps could be performed at once when executed at the configured test server (`test.openquantumsafe.org`).
+
+The benchmarking image is [presently not automatically built](https://github.com/open-quantum-safe/openssl/blob/9e342427ead2945c7a757e8497d3d1cb7ae6d578/.circleci/config.yml#L135-L143) at each merge to (OQS-OpenSSL or liboqs) main, so the build task [in oqs-profiling](https://github.com/open-quantum-safe/profiling) should be manually triggered, e.g., by a version bump in the project's README, if a new `liboqs` release has been done.
