@@ -1,10 +1,9 @@
-How to patch upstream sources that are copied to liboqs by copy_from_upstream.py
----
-
 Ideally we would pull upstream sources directly into liboqs without modification.  Doing so helps auditors and ensures that we can easily accept new code from upstream. But sometimes we have to make changes to the upstream code. So the copy_from_upstream.py script includes a patching mechanism.
 
 **Patches should be used sparingly**. They should not be used in place of shims (https://github.com/open-quantum-safe/liboqs/tree/main/src/common/pqclean_shims) for minor API differences. If possible, patches should be offered back upstream so that liboqs only has to maintain patches temporarily.
 
+How to patch upstream sources through copy_from_upstream.py
+---
 If you need to patch some upstream code, run `./copy_from_upstream.py -k verify` from the `scripts/copy_from_upstream` directory. The output should look something like this:
 ```
 -----
