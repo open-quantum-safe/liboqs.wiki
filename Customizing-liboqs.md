@@ -7,10 +7,10 @@ The following options can be passed to CMake before the build file generation pr
 - [OQS_ENABLE_KEM_\<ALG\>/OQS_ENABLE_SIG_\<ALG\>](#OQS_ENABLE_KEM_\<ALG\>/OQS_ENABLE_SIG_\<ALG\>)
 - [OQS_KEM_DEFAULT](#OQS_KEM_DEFAULT)
 - [OQS_MINIMAL_BUILD](#OQS_MINIMAL_BUILD)
-- [OQS_PORTABLE_BUILD](#OQS_PORTABLE_BUILD)
+- [OQS_DIST_BUILD](#OQS_DIST_BUILD)
 - [OQS_SIG_DEFAULT](#OQS_SIG_DEFAULT)
 - [OQS_USE_OPENSSL](#OQS_USE_OPENSSL)
-- [OQS_USE_CPU_EXTENSIONS](#OQS_USE_CPU_EXTENSIONS)
+- [OQS_OPT_TARGET](#OQS_OPT_TARGET)
 - [USE_SANITIZER](#USE_SANITIZER)
 
 ## BUILD_SHARED_LIBS
@@ -51,11 +51,15 @@ A full list of identifiers that can assigned to `OQS_KEM_DEFAULT` is found in [s
 
 Can be `ON` or `OFF`. Default is `OFF`. When `ON`, liboqs is built only with the default KEM and SIG algorithms (as can be set with [OQS_KEM_DEFAULT](#OQS_KEM_DEFAULT) and [OQS_SIG_DEFAULT](#OQS_SIG_DEFAULT), respectively) and thus delivers a very small library/executable.
 
-## OQS_PORTABLE_BUILD
+## OQS_DIST_BUILD
 
-Can be `ON` or `OFF`. When `ON`, the resulting binary can run on any CPU having the same architecture as the CPU on which the binary was built. 
+Can be `ON` or `OFF`. When `ON`, build liboqs for distribution. When `OFF`, build liboqs for use on a single machine.
 
-This means that if [OQS_USE_CPU_EXTENSIONS](#OQS_USE_CPU_EXTENSIONS) is `ON`, code using CPU extensions (like SSE3 or AVX2) is included only in those places where runtime CPU extension detection and function dispatch is performed (thereby ensuring portability).
+The library is always built for a particular architecture, either x86-64, ARM32v7, or ARM64v8, depending on the setting of CMAKE_SYSTEM_PROCESSOR. But liboqs contains code that is optimized for micro-architectures as well, e.g. x86-64 with the AVX2 extension.
+
+When built for distribution, the library will run on any CPU of the target architecture. Function calls will be dispatched to micro-architecture optimized routines at run-time using CPU feature detection.
+
+When built for use on a single machine, the library will only include the best available code for the target micro-architecture (see [OQS_OPT_TARGET](#OQS_OPT_TARGET)).
 
 ## OQS_SIG_DEFAULT
 
@@ -69,13 +73,13 @@ This can be set to `ON` or `OFF`. When `ON`, the additional options `OQS_USE_AES
 
 When this is `ON`, CMake also scans the filesystem to find the minimum version of OpenSSL required by liboqs (which happens to be 1.1.1). The `OPENSSL_ROOT_DIR` option can be set to aid CMake in its search.
 
-## OQS_USE_CPU_EXTENSIONS
+## OQS_OPT_TARGET
 
-Can be set to `ON` or `OFF`. When `ON`, code that uses CPU-specific extensions is included in the build.
+An optimization target. Only has an effect if the compiler is GCC or Clang and `OQS_DIST_BUILD=OFF`.  Can take any valid input to the `-march` compiler option (on x86_64) or the `-mcpu` option (on ARM32v7 or ARM64v8). Can also be set to one of the following special values.
+  - `auto`: Use `-march=native` or `-mcpu=native` (if the compiler supports it).
+  - `generic`: Use `-march=x86-64` on x86-64, or `-mcpu=cortex-a5` on ARM32v7, or `-mcpu=cortex-a53` on ARM64v8.
 
-If [OQS_PORTABLE_BUILD](#OQS_PORTABLE_BUILD) is `ON`, code using CPU-specific extensions (like SSE3 or AVX2) is included only in those places where runtime CPU extension detection and function dispatch is performed (thereby ensuring portability). In consequence algorithms without such function dispatch may run slower if both OQS_PORTABLE_BUILD and OQS_USE_CPU_EXTENSIONS are set.
-
-This only has effect when the compiler is either GCC or Clang.
+The default value is `auto`.
 
 ## USE_SANITIZER
 
