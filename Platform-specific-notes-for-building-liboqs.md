@@ -65,6 +65,19 @@ cmake -GNinja -DCMAKE_TOOLCHAIN_FILE=../.CMake/toolchain_windows-amd64.cmake ..
 ninja
 ```
 
+## Cross-building a Windows DLL
+
+To compile for Windows AMD64 from Ubuntu Bionic and create a `liboqs.dll` file
+
+	apt install cmake gcc gcc-mingw-w64 ninja-build
+	git clone https://github.com/open-quantum-safe/liboqs
+	cd liboqs
+	mkdir build && cd build
+	cmake -GNinja -DCMAKE_TOOLCHAIN_FILE=../.CMake/toolchain_windows-amd64.cmake -DOQS_DIST_BUILD=ON -DBUILD_SHARED_LIBS=ON ..
+	ninja
+
+This will generate a `bin/liboqs.dll` file in the `build` directory that you will need to copy to Windows. You should configure it to be available via the PATH environment variable.
+
 # Cross-compiling on Arch Linux for Windows
 
 1. You need to enable the [ownstuff](https://github.com/Martchus/PKGBUILDs#binary-repository) repository.
