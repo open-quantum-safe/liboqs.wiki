@@ -41,7 +41,9 @@ pacman -S git \
 ```
 and continue according to [paragraph 2](https://github.com/open-quantum-safe/liboqs#linuxmacos) of the quick-start instructions for building liboqs.
 
-# Cross-compiling on Linux for ARM
+# Cross-compiling
+
+## Cross-compiling on Linux for ARM
 
 Binaries for ARM can be cross-compiled on Linux.  In order to do so, you need to supply CMake with an appropriate [toolchain](https://cmake.org/cmake/help/latest/manual/cmake-toolchains.7.html) file.  
 
@@ -54,7 +56,7 @@ cmake -GNinja -DCMAKE_TOOLCHAIN_FILE=../.CMake/toolchain_rasppi.cmake -DOQS_USE_
 ninja
 ````
 
-# Cross-compiling on Debian/Ubuntu Linux for Windows
+## Cross-compiling on Debian/Ubuntu Linux for Windows
 
 Binaries for Windows AMD64 can be cross-compiled on Linux.  In order to do so, you need to supply CMake with an appropriate [toolchain](https://cmake.org/cmake/help/latest/manual/cmake-toolchains.7.html) file.  The following example shows how to use the toolchain for Windows AMD64 compilation.  The subsequent section shows how to build using a different approach.
 
@@ -65,7 +67,7 @@ cmake -GNinja -DCMAKE_TOOLCHAIN_FILE=../.CMake/toolchain_windows-amd64.cmake ..
 ninja
 ```
 
-## Cross-building a Windows DLL
+### Cross-building a Windows DLL
 
 To compile for Windows AMD64 from Ubuntu Bionic and create a `liboqs.dll` file
 
@@ -78,7 +80,7 @@ To compile for Windows AMD64 from Ubuntu Bionic and create a `liboqs.dll` file
 
 This will generate a `bin/liboqs.dll` file in the `build` directory that you will need to copy to Windows. You should configure it to be available via the PATH environment variable.
 
-# Cross-compiling on Arch Linux for Windows
+## Cross-compiling on Arch Linux for Windows
 
 1. You need to enable the [ownstuff](https://github.com/Martchus/PKGBUILDs#binary-repository) repository.
 
@@ -97,7 +99,7 @@ git clone -b master https://github.com/open-quantum-safe/liboqs.git
 cd liboqs
 ```
 
-4. And build:
+4. Build:
 #### 64 bit
 ```bash
 mkdir build && cd build
