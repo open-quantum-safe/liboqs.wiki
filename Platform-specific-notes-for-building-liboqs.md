@@ -1,5 +1,5 @@
 - [OpenBSD](#openbsd)
-- [Building on Windows using MSYS2 and Mingw](#building-on-windows-using-MSYS2-and-Mingw)
+- [Windows](#building-on-windows)
 - [Cross-compiling on Linux for ARM](#cross-compiling-on-linux-for-ARM)
 - [Cross-compiling on Debian/Ubuntu Linux for Windows](#cross-compiling-on-debianubuntu-linux-for-windows)
 - [Cross-compiling on Arch Linux for Windows](#cross-compiling-on-arch-linux-for-windows)
@@ -16,7 +16,15 @@ pip3 install pytest pytest-xdist
 
 Then proceed with the remaining instructions [here](https://github.com/open-quantum-safe/liboqs/blob/master/README.md#linuxmacOS).
 
-# Building on Windows using MSYS2 and Mingw
+# Building on Windows 
+
+## Using MSVC
+
+1. Install supported [MS Visual Studio 19](https://visualstudio.microsoft.com) and required [cmake](https://cmake.org/install/).
+
+2. Continue according to [paragraph 2](https://github.com/open-quantum-safe/liboqs#linuxmacos) of the quick-start instructions for building liboqs. To use `msbuild` do not specify `ninja` as a build tool, i.e., use `cmake ..` for generating MSVC build targets. Execute them as usual, e.g. using `msbuild ALL_BUILD.vcxproj` instead of running `ninja`.
+
+## Using MSYS2 and Mingw
 
 1. Install required components:
 #### 64 bit
@@ -39,7 +47,15 @@ pacman -S git \
           mingw-w64-i686-python-pytest-xdist \
           mingw-w64-i686-toolchain
 ```
-and continue according to [paragraph 2](https://github.com/open-quantum-safe/liboqs#linuxmacos) of the quick-start instructions for building liboqs.
+
+2. Continue according to [paragraph 2](https://github.com/open-quantum-safe/liboqs#linuxmacos) of the quick-start instructions for building liboqs.
+
+## Using cygwin
+
+1. Install required components using [cygwin setup](https://www.cygwin.com/install.html): Be sure to select at least `git, gcc, ninja, cmake, python3`. Also install `libssl-devel` if building using OpenSSL (default `liboqs` build option [OQS_USE_OPENSSL](https://github.com/open-quantum-safe/liboqs/wiki/Customizing-liboqs#oqs_use_openssl)). For testing, be sure to install python components `pytest`, `pytest-xdist`, and `psutils`, using [pip](https://pip.pypa.io/en/stable/installing/), e.g. running the command `pip install pytest pytest-xdist psutil`. 
+
+2. Continue according to [paragraph 2](https://github.com/open-quantum-safe/liboqs#linuxmacos) of the quick-start instructions for building liboqs. When creating `cmake` Makefiles consider to disable algorithms not properly supported under cygwin, e.g., using the command `cmake -GNinja -DOQS_ENABLE_KEM_BIKE=OFF -DOQS_ENABLE_SIG_PICNIC=OFF ..`.
+
 
 # Cross-compiling
 
