@@ -75,7 +75,7 @@ When this is `ON`, CMake also scans the filesystem to find the minimum version o
 
 ## OQS_OPT_TARGET
 
-An optimization target. Only has an effect if the compiler is GCC or Clang and `OQS_DIST_BUILD=OFF`.  Can take any valid input to the `-march` compiler option (on x86_64) or the `-mcpu` option (on ARM32v7 or ARM64v8). Can also be set to one of the following special values.
+An optimization target. Only has an effect if the compiler is GCC or Clang and `OQS_DIST_BUILD=OFF`. Can take any valid input to the `-march` (on x86_64) or `-mcpu` (on ARM32v7 or ARM64v8) option for `CMAKE_C_COMPILER`. Can also be set to one of the following special values.
   - `auto`: Use `-march=native` or `-mcpu=native` (if the compiler supports it).
   - `generic`: Use `-march=x86-64` on x86-64, or `-mcpu=cortex-a5` on ARM32v7, or `-mcpu=cortex-a53` on ARM64v8.
 
