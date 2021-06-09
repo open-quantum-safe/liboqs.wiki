@@ -4,6 +4,10 @@
 - [Cross-compiling on Debian/Ubuntu Linux for Windows](#cross-compiling-on-debianubuntu-linux-for-windows)
 - [Cross-compiling on Arch Linux for Windows](#cross-compiling-on-arch-linux-for-windows)
 
+# Linux
+
+After installing the [base prerequisites](https://github.com/open-quantum-safe/liboqs/blob/main/README.md#linuxmacOS) older computing hardware may require the installation of `gcc-multilib`, e.g. by running `apt install gcc-multilib`. 
+
 # OpenBSD
 
 Install the dependencies using `pkg_add`:
@@ -14,7 +18,7 @@ pkg_add -r python
 pip3 install pytest pytest-xdist
 ````
 
-Then proceed with the remaining instructions [here](https://github.com/open-quantum-safe/liboqs/blob/master/README.md#linuxmacOS).
+Then proceed with the remaining instructions [here](https://github.com/open-quantum-safe/liboqs/blob/main/README.md#linuxmacOS).
 
 # Building on Windows 
 
