@@ -5,10 +5,8 @@ The following options can be passed to CMake before the build file generation pr
 - [CMAKE_INSTALL_PREFIX](#CMAKE_INSTALL_PREFIX)
 - [OQS_BUILD_ONLY_LIB](#OQS_BUILD_ONLY_LIB)
 - [OQS_ENABLE_KEM_\<ALG\>/OQS_ENABLE_SIG_\<ALG\>](#OQS_ENABLE_KEM_\<ALG\>/OQS_ENABLE_SIG_\<ALG\>)
-- [OQS_KEM_DEFAULT](#OQS_KEM_DEFAULT)
 - [OQS_MINIMAL_BUILD](#OQS_MINIMAL_BUILD)
 - [OQS_DIST_BUILD](#OQS_DIST_BUILD)
-- [OQS_SIG_DEFAULT](#OQS_SIG_DEFAULT)
 - [OQS_USE_OPENSSL](#OQS_USE_OPENSSL)
 - [OQS_OPT_TARGET](#OQS_OPT_TARGET)
 - [USE_SANITIZER](#USE_SANITIZER)
@@ -41,15 +39,11 @@ For a full list of such options and their default values, consult [.CMake/alg_su
 
 Can be `ON` or `OFF`. When `ON`, only liboqs is built, and all the targets: `run_tests`, `gen_docs`, and `prettyprint` are excluded from the build system.
 
-## OQS_KEM_DEFAULT
-
-`OQS_KEM_alg_default` is an identifier exposed by the liboqs API that can be used to refer to a "default" key-exchange algorithm; it can be set at compile-time through the `OQS_KEM_DEFAULT` option. For example: to set the default key-exchange algorithm to `FrodoKEM-640-AES`, the option `-DOQS_KEM_DEFAULT="OQS_KEM_alg_frodokem_640_aes"` can be passed to CMake. 
-
-A full list of identifiers that can assigned to `OQS_KEM_DEFAULT` is found in [src/kem/kem.h](https://github.com/open-quantum-safe/liboqs/blob/master/src/kem/kem.h).
-
 ## OQS_MINIMAL_BUILD
 
-Can be `ON` or `OFF`. Default is `OFF`. When `ON`, liboqs is built only with the default KEM and SIG algorithms (as can be set with [OQS_KEM_DEFAULT](#OQS_KEM_DEFAULT) and [OQS_SIG_DEFAULT](#OQS_SIG_DEFAULT), respectively) and thus delivers a very small library/executable.
+If set, this defines a semicolon deliminated list of algorithms to be contained in a minimal build of `liboqs`: Only algorithms explicitly set here are included in a build: For example running `cmake -DOQS_MINIMAL_BUILD="OQS_ENABLE_KEM_kyber_768;OQS_ENABLE_SIG_dilithium_3" ..` will build a minimum-size `liboqs` library only containing support for Kyber768 and Dilithium3.
+
+The full list of identifiers that can set are listed [here for KEM algorithms](https://github.com/open-quantum-safe/liboqs/blob/main/src/kem/kem.h#L34) and [here for Signature algorithms](https://github.com/open-quantum-safe/liboqs/blob/f3caccff9e6225e7c50ca27f5ee6e58b7bc74188/src/sig/sig.h#L34). Default setting is empty, thus including all [supported algorithms](https://github.com/open-quantum-safe/liboqs#supported-algorithms) in the build.
 
 ## OQS_DIST_BUILD
 
@@ -60,12 +54,6 @@ The library is always built for a particular architecture, either x86-64, ARM32v
 When built for distribution, the library will run on any CPU of the target architecture. Function calls will be dispatched to micro-architecture optimized routines at run-time using CPU feature detection.
 
 When built for use on a single machine, the library will only include the best available code for the target micro-architecture (see [OQS_OPT_TARGET](#OQS_OPT_TARGET)).
-
-## OQS_SIG_DEFAULT
-
-`OQS_SIG_alg_default` is an identifier exposed by the liboqs API that can be used to refer to a "default" digital signature algorithm; it can be set at compile-time through the `OQS_SIG_DEFAULT` option. For example: to set the default digital signature algorithm to `DILITHIUM_2`, the option `-DOQS_SIG_DEFAULT="OQS_SIG_alg_dilithium_2"` can be passed to CMake. 
-
-A full list of identifiers that can assigned to `OQS_SIG_DEFAULT` is found in [src/sig/sig.h](https://github.com/open-quantum-safe/liboqs/blob/master/src/sig/sig.h).
 
 ## OQS_USE_OPENSSL
 
