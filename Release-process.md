@@ -1,6 +1,8 @@
 The following files are to be updated
 
-- The top-level `CMakeLists.txt`: Update the `OQS_VERSION_TEXT` variable. 
+- The top-level `CMakeLists.txt`: 
+  - Update the `OQS_VERSION_TEXT` variable. 
+  - [Update `SOVERSION` if applicable](https://github.com/open-quantum-safe/liboqs/issues/1081)
 - `RELEASE.md` - Update version number, fill in text
 
 After a release candidate passed all internal and downstream project tests, downstream projects should also be tagged, too.
