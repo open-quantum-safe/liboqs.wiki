@@ -1,4 +1,5 @@
 - [OpenBSD](#openbsd)
+- [OSX](#osx)
 - [Windows](#building-on-windows)
 - [Cross-compiling on Linux for ARM](#cross-compiling-on-linux-for-ARM)
 - [Cross-compiling on Debian/Ubuntu Linux for Windows](#cross-compiling-on-debianubuntu-linux-for-windows)
@@ -19,6 +20,14 @@ pip3 install pytest pytest-xdist
 ````
 
 Then proceed with the remaining instructions [here](https://github.com/open-quantum-safe/liboqs/blob/main/README.md#linuxmacOS).
+
+# OSX
+
+Due to the large number of algorithms supported by `liboqs` it is known that on some OSX installations linking may fail with the error message 
+```
+/Applications/Xcode-11.3.1.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/cc: Argument list too long
+```
+All suggestions for resolving this limitation would be thankfully received, ideally by PR to the project. Until it is resolved, a possible solution is to not enable all algorithms. This can be facilitated by suitably setting to `OFF` select algorithms using [OQS_ENABLE_](https://github.com/open-quantum-safe/liboqs/wiki/Customizing-liboqs#oqs_enable_kem_algoqs_enable_sig_alg) build flags. 
 
 # Building on Windows 
 
