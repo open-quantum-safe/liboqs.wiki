@@ -9,6 +9,10 @@
 
 After installing the [base prerequisites](https://github.com/open-quantum-safe/liboqs/blob/main/README.md#linuxmacOS) older computing hardware may require the installation of `gcc-multilib`, e.g. by running `apt install gcc-multilib`. 
 
+## Benchmarking on ARMv8
+
+When compiling on ARMv8, by default benchmarking in `liboqs` will use `clock_gettime`, which offers lower temporal accuracy. To get the more accurate cycle count, ARMv8's Performance Monitoring Unit (PMU) can be used via the [OQS_SPEED_USE_ARM_PMU](https://github.com/open-quantum-safe/liboqs/wiki/Customizing-liboqs#oqs_speed_use_arm_pmu) option. Access to the PMU from user mode must be enabled via a kernel module. Instructions for this can be found [here](https://github.com/open-quantum-safe/liboqs/wiki/Customizing-liboqs#oqs_speed_use_arm_pmu).
+
 # OpenBSD
 
 Install the dependencies using `pkg_add`:
