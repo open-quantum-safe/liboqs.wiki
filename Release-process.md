@@ -1,3 +1,5 @@
+# Code change
+
 The following files are to be updated
 
 - The top-level `CMakeLists.txt`: 
@@ -5,13 +7,31 @@ The following files are to be updated
   - [Update `SOVERSION` if applicable](https://github.com/open-quantum-safe/liboqs/issues/1081)
 - `RELEASE.md` - Update version number, fill in text
 
-After a release candidate passed all internal and downstream project tests, downstream projects should also be tagged, too.
+# Additional tests
+
+## Constant time
 
 Most notably, constant time tests need to be executed locally without skipping any algorithms (as is done to allow CCI task `weekly` to pass), i.e., run `python3 -m pytest --verbose --numprocesses=auto tests/test_constant_time.py` after building `liboqs` via `cmake -GNinja -DOQS_OPT_TARGET=haswell -DCMAKE_BUILD_TYPE=Debug -DOQS_ENABLE_TEST_CONSTANT_TIME=ON ..`.
 
+## Performance 
+
+To ascertain that no performance regressions have crept in, running the script `noregress.sh` in the `scripts` folder is recommended on an RC. It needs to be passed as parameter the tag of the previous release and run on the different platforms supported (`x86_64`, `aarch64`). Further optional parameters permit defining `cmake` [build parameters](https://github.com/open-quantum-safe/liboqs/wiki/Customizing-liboqs) and setting a platform-specific build command to check different configurations. The output needs to be reviewed as to whether unacceptable or unexplicable deviations (beyond deemed acceptable 15%) have occurred.
+
+# Subprojects
+
+## openssl
+
 For subproject [`openssl`](https://github.com/open-quantum-safe/openssl) a specific [release-test](https://github.com/open-quantum-safe/openssl/blob/OQS-OpenSSL_1_1_1-stable/oqs-scripts/release-test.sh) script should be run on a suitably powerful (many-core) machine: It enables _all_ algorithm combinations and tests those.
 
+## oqs-demos
+
 Docker images resulting from the build in `oqs-demos` should be tagged to the same version number as `liboqs` as and when they have been built and deployed by the CCI automation. Sample command: `docker tag openquantumsafe/curl:latest openquantumsafe/curl:0.5`. The binary image of chromium has to be built in a bespoke ubuntu image with all prerequisites [as documented](https://github.com/open-quantum-safe/oqs-demos/tree/main/chromium). Be sure to set [-DOQS_DIST_BUILD=ON](https://github.com/open-quantum-safe/liboqs/wiki/Customizing-liboqs#oqs_dist_build) to execute the resultant binary on any CPU. There presently is no docker-based build infrastructure available to generate and test-run this binary.
+
+## profiling
+
+The benchmarking image is [presently not automatically built](https://github.com/open-quantum-safe/openssl/blob/9e342427ead2945c7a757e8497d3d1cb7ae6d578/.circleci/config.yml#L135-L143) at each merge to (OQS-OpenSSL or liboqs) main, so the build task [in oqs-profiling](https://github.com/open-quantum-safe/profiling) should be manually triggered, e.g., by a version bump in the project's README, if a new `liboqs` release has been done.
+
+# Interop test server
 
 Subsequent a successful new release, follow [the documentation at oqs-demos/nginx/fulltest](https://github.com/open-quantum-safe/oqs-demos/tree/main/nginx/fulltest) to install a new interop test server. Possible procedure:
 - Update version tags of `liboqs` and `oqs-openssl` in `build-ubuntu.sh`
@@ -19,4 +39,6 @@ Subsequent a successful new release, follow [the documentation at oqs-demos/ngin
 - deploy to actual server
 All three steps could be performed at once when executed at the configured test server (`test.openquantumsafe.org`).
 
-The benchmarking image is [presently not automatically built](https://github.com/open-quantum-safe/openssl/blob/9e342427ead2945c7a757e8497d3d1cb7ae6d578/.circleci/config.yml#L135-L143) at each merge to (OQS-OpenSSL or liboqs) main, so the build task [in oqs-profiling](https://github.com/open-quantum-safe/profiling) should be manually triggered, e.g., by a version bump in the project's README, if a new `liboqs` release has been done.
+# Downstream tagging
+
+After a release candidate (RC) passed all internal and downstream project tests, downstream projects should also be tagged, too.
