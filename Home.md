@@ -12,3 +12,4 @@
 
 - [Coding conventions](https://github.com/open-quantum-safe/liboqs/wiki/Coding-conventions)
 - [Release process](https://github.com/open-quantum-safe/liboqs/wiki/Release-process)
+- [Triggering downstream CI](https://github.com/open-quantum-safe/liboqs/wiki/Triggering-downstream-CI)
