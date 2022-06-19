@@ -41,6 +41,8 @@ All suggestions for resolving this limitation would be thankfully received, idea
 
 2. Continue according to [paragraph 2](https://github.com/open-quantum-safe/liboqs#linuxmacos) of the quick-start instructions for building liboqs. To use `msbuild` do not specify `ninja` as a build tool, i.e., use `cmake ..` for generating MSVC build targets. Execute them as usual, e.g. using `msbuild ALL_BUILD.vcxproj` instead of running `ninja`.
 
+Note for building shared libraries: Some algorithms don't correctly expose public symbols when built using Visual Studio (see [discussion](https://github.com/open-quantum-safe/liboqs/issues/1222#issuecomment-1151708090)). [A temporary workaround](https://github.com/open-quantum-safe/liboqs/issues/1222#issuecomment-1152895465) using the `cmake` variable "CMAKE_WINDOWS_EXPORT_ALL_SYMBOLS" resolves the issue. A better solution shall be implemented as part of resolving [#1227](https://github.com/open-quantum-safe/liboqs/issues/1227).
+
 ## Using MSYS2 and Mingw
 
 1. Install required components:
