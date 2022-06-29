@@ -115,6 +115,11 @@ To compile for Windows AMD64 from Ubuntu Bionic and create a `liboqs.dll` file
 
 This will generate a `bin/liboqs.dll` file in the `build` directory that you will need to copy to Windows. You should configure it to be available via the PATH environment variable.
 
+#### Notes
+
+1. Cross-compiled code does not activate all CPU feature optimization flags. If such optimized code is required, using [native Windows tooling](#using-msvc) is recommended. 
+2. The SIKE/SIDH code base does not properly support cross-compilation. It is therefore currently required to disable those algorithms when cross-compiling for Windows (`-DOQS_ENABLE_KEM_SIDH=OFF -DOQS_ENABLE_KEM_SIKE=OFF`). May be fixed in [PR 1231](https://github.com/open-quantum-safe/liboqs/pull/1231).
+
 ## Cross-compiling on Arch Linux for Windows
 
 1. You need to enable the [ownstuff](https://github.com/Martchus/PKGBUILDs#binary-repository) repository.
