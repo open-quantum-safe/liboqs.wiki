@@ -63,6 +63,8 @@ This can be set to `ON` or `OFF`. When `ON`, the additional options `OQS_USE_AES
 
 When `OQS_USE_OPENSSL` is `ON`, CMake also scans the filesystem to find the minimum version of OpenSSL required by liboqs (which happens to be 1.1.1). The `OPENSSL_ROOT_DIR` option can be set to aid CMake in its search.
 
+Setting this option to `OFF` is also recommended when `liboqs` is intended for use within [OQS-OpenSSL(1.1.1)](https://github.com/open-quantum-safe/openssl) on a system with a default OpenSSLv3 installation: Otherwise, the reference to `libcrypto` cannot be done correctly: If built with OQS_USE_OPENSSL=ON `liboqs` would depend in such environment on `libcrypto3` while oqs-openssl would create libcrypto1.1. In such environment, the use of [oqs-provider](https://github.com/open-quantum-safe/oqs-provider) should be considered.
+
 ## OQS_OPT_TARGET
 
 An optimization target. Only has an effect if the compiler is GCC or Clang and `OQS_DIST_BUILD=OFF`. Can take any valid input to the `-march` (on x86_64) or `-mcpu` (on ARM32v7 or ARM64v8) option for `CMAKE_C_COMPILER`. Can also be set to one of the following special values.
