@@ -41,8 +41,6 @@ All suggestions for resolving this limitation would be thankfully received, idea
 
 2. Continue according to [paragraph 2](https://github.com/open-quantum-safe/liboqs#linuxmacos) of the quick-start instructions for building liboqs. To use `msbuild` do not specify `ninja` as a build tool, i.e., use `cmake ..` for generating MSVC build targets. Execute them as usual, e.g. using `msbuild ALL_BUILD.vcxproj` instead of running `ninja`.
 
-Note for building shared libraries: Some algorithms don't correctly expose public symbols when built using Visual Studio (see [discussion](https://github.com/open-quantum-safe/liboqs/issues/1222#issuecomment-1151708090)). [A temporary workaround](https://github.com/open-quantum-safe/liboqs/issues/1222#issuecomment-1152895465) using the `cmake` variable "CMAKE_WINDOWS_EXPORT_ALL_SYMBOLS" resolves the issue. A better solution shall be implemented as part of resolving [#1227](https://github.com/open-quantum-safe/liboqs/issues/1227).
-
 ## Using MSYS2 and Mingw
 
 1. Install required components:
@@ -73,7 +71,7 @@ pacman -S git \
 
 1. Install required components using [cygwin setup](https://www.cygwin.com/install.html): Be sure to select at least `git, gcc, ninja, cmake, python3`. Also install `libssl-devel` if building using OpenSSL (default `liboqs` build option [OQS_USE_OPENSSL](https://github.com/open-quantum-safe/liboqs/wiki/Customizing-liboqs#oqs_use_openssl)). For testing, be sure to install python components `pytest`, `pytest-xdist`, and `psutils`, using [pip](https://pip.pypa.io/en/stable/installing/), e.g. running the command `pip install pytest pytest-xdist psutil`. 
 
-2. Continue according to [paragraph 2](https://github.com/open-quantum-safe/liboqs#linuxmacos) of the quick-start instructions for building liboqs. When creating `cmake` Makefiles consider to disable algorithms not properly supported under cygwin, e.g., using the command `cmake -GNinja -DOQS_ENABLE_KEM_BIKE=OFF -DOQS_ENABLE_SIG_PICNIC=OFF ..`.
+2. Continue according to [paragraph 2](https://github.com/open-quantum-safe/liboqs#linuxmacos) of the quick-start instructions for building liboqs. When creating `cmake` Makefiles consider to disable algorithms not properly supported under Windows, e.g., using the command `cmake -GNinja -DOQS_ENABLE_KEM_BIKE=OFF ..`.
 
 
 # Cross-compiling
@@ -118,7 +116,6 @@ This will generate a `bin/liboqs.dll` file in the `build` directory that you wil
 #### Notes
 
 1. Cross-compiled code does not activate all CPU feature optimization flags. If such optimized code is required, using [native Windows tooling](#using-msvc) is recommended. 
-2. The SIKE/SIDH code base does not properly support cross-compilation. It is therefore currently required to disable those algorithms when cross-compiling for Windows (`-DOQS_ENABLE_KEM_SIDH=OFF -DOQS_ENABLE_KEM_SIKE=OFF`). May be fixed in [PR 1231](https://github.com/open-quantum-safe/liboqs/pull/1231).
 
 ## Cross-compiling on Arch Linux for Windows
 
