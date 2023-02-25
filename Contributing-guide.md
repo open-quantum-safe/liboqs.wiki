@@ -16,8 +16,9 @@ All submissions must meet acceptance criteria given below. Algorithms may be rem
 		- Public API functions must be documented with appropriate Doxygen comments.
 		- All secrets in memory must be zero'ed out before being deallocated/released using our `OQS_MEM_*` functions.
 		- Exported symbols must be namespaced.
-		- We will periodically run static analysis other analysis tools to identify additional potential flaws.
+		- We will periodically run static analysis and other analysis tools to identify additional potential flaws. Authors of PRs are particularly encouraged to run _all_ tests locally prior to submission of a PR.
 		- See additional information on [coding conventions](https://github.com/open-quantum-safe/liboqs/wiki/Coding-conventions).
+                - Regarding constant time validation, see the documentation in https://github.com/open-quantum-safe/liboqs/blob/main/tests/test_constant_time.py.
 	- **Common function usage:** The source code should make use of liboqs' random number generator, AES implementation, and SHA-3 implementation, rather than its own implementation.
 - **Maintenance**: We hope the contributor will intend to help update the implementation in liboqs as the algorithm evolves or as we make enhancements to the library.
 The goals and acceptance criteria for new algorithms on liboqs master branch are stated in the README.md.  In particular, our goals are to include high quality implementations for which the contributor aims to help with ongoing maintenance.
