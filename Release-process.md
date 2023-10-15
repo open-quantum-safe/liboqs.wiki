@@ -19,9 +19,9 @@ To ascertain that no performance regressions have crept in, running the script `
 
 # Subprojects
 
-## openssl
+## openssl (oqsprovider)
 
-For subproject [`openssl`](https://github.com/open-quantum-safe/openssl) a specific [release-test](https://github.com/open-quantum-safe/openssl/blob/OQS-OpenSSL_1_1_1-stable/oqs-scripts/release-test.sh) script should be run on a suitably powerful (many-core) machine: It enables _all_ algorithm combinations and tests those.
+For subproject [`oqs-provider`](https://github.com/open-quantum-safe/oqs-provider) a specific [release-test](https://github.com/open-quantum-safe/oqs-provider/blob/main/scripts/release-test.sh) script should be run on a suitably powerful (many-core) machine: It enables _all_ algorithm combinations and tests those.
 
 ## oqs-demos
 
@@ -34,11 +34,11 @@ The benchmarking image is [presently not automatically built](https://github.com
 # Interop test server
 
 Subsequent a successful new release, follow [the documentation at oqs-demos/nginx/fulltest](https://github.com/open-quantum-safe/oqs-demos/tree/main/nginx/fulltest) to install a new interop test server. Possible procedure:
-- Update version tags of `liboqs` and `oqs-openssl` in `build-ubuntu.sh`
+- Update version tags of `liboqs` and `oqs-provider` in `build-ubuntu.sh`
 - build server and certificates
 - deploy to actual server
 All three steps could be performed at once when executed at the configured test server (`test.openquantumsafe.org`).
 
 # Downstream tagging
 
-After a release candidate (RC) passed all internal and downstream project tests, downstream projects should also be tagged, too.
+After a release candidate (RC) passed all internal and downstream project tests, downstream projects --unless following their own release strategy-- should be tagged, too.
