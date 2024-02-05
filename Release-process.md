@@ -23,9 +23,9 @@ To ascertain that no performance regressions have crept in, running the script `
 
 # Subprojects
 
-## openssl (oqsprovider)
+## openssl (oqs-provider)
 
-For subproject [`oqs-provider`](https://github.com/open-quantum-safe/oqs-provider) a specific [release-test](https://github.com/open-quantum-safe/oqs-provider/blob/main/scripts/release-test.sh) script should be run on a suitably powerful (many-core) machine: It enables _all_ algorithm combinations and tests those.
+For subproject [`oqs-provider`](https://github.com/open-quantum-safe/oqs-provider), a specific [release-test](https://github.com/open-quantum-safe/oqs-provider/blob/main/scripts/release-test.sh) script should be run on a suitably powerful (many-core) machine: It enables _all_ algorithm combinations and tests those. This test will run automatically in CI once a release candidate is tagged. The CI workflow will run using the `liboqs` release candidate tag and `oqs-provider` branch (or tag) `<liboqs RC tag>-tracker`. If the latter does not exist, the `main` branch of `oqs-provider` will be used instead. For example, if the `liboqs` release candidate tag is `0.9.3-rc1`, the CI workflow will attempt to build `liboqs` from the tag `0.9.3-rc1` and `oqs-provider` from the branch (or tag) `0.9.3-rc1-tracker`. Before publishing the `liboqs` release candidate tag, it is recommended to create an appropriate `-tracker` branch, which can then be converted into an `oqs-provider` release candidate if so desired.
 
 ## oqs-demos
 
