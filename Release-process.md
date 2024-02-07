@@ -6,6 +6,7 @@ The following files are to be updated
   - Update the `OQS_VERSION_TEXT` variable. 
   - [Update `SOVERSION` if applicable](https://github.com/open-quantum-safe/liboqs/issues/1081)
 - `RELEASE.md` - Update version number, fill in text
+- `SECURITY.md` - Update support level, latest security status
 
 # Additional tests
 
