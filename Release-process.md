@@ -47,3 +47,7 @@ All three steps could be performed at once when executed at the configured test 
 # Downstream tagging
 
 After a release candidate (RC) passed all internal and downstream project tests, downstream projects --unless following their own release strategy-- should be tagged, too.
+
+# Website updates
+
+Create a pull request for the [OQS website](https://github.com/open-quantum-safe/www) updating the liboqs algorithm version in submodule (_include/liboqs), as well as the [version log](https://github.com/open-quantum-safe/www/blob/main/liboqs/index.md) and adding a news item to the [front page](https://github.com/open-quantum-safe/www/blob/main/index.md)
