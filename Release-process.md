@@ -3,7 +3,7 @@
 The following files are to be updated
 
 - The top-level `CMakeLists.txt`: 
-  - Update the `OQS_VERSION_TEXT` variable. 
+  - Update the following variables: `OQS_VERSION_TEXT`, `OQS_VERSION_MAJOR`, `OQS_VERSION_MINOR`, `OQS_VERSION_PATCH`, `OQS_VERSION_PRE_RELEASE`
   - [Update `SOVERSION` if applicable](https://github.com/open-quantum-safe/liboqs/issues/1081)
 - `RELEASE.md` - Update version number, fill in text
 - `SECURITY.md` - Update support level, latest security status
