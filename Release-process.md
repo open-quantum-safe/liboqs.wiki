@@ -4,7 +4,7 @@ The following files are to be updated
 
 - The top-level `CMakeLists.txt`: 
   - Update the following variables: `OQS_VERSION_TEXT`, `OQS_VERSION_MAJOR`, `OQS_VERSION_MINOR`, `OQS_VERSION_PATCH`, `OQS_VERSION_PRE_RELEASE`
-    - For releases, `OQS_VERSION_PRE_RELEASE` should be the empty string in `CMakeLists.txt`, resulting in it being the empty string in `oqsconfig.h`
+    - For releases, `OQS_VERSION_PRE_RELEASE` should be the empty string in `CMakeLists.txt`, resulting in it being unset in `oqsconfig.h`
     - Other values of `OQS_VERSION_PRE_RELEASE`: `-dev` for code on the main branch in between releases; `-rc1` etc. for release candidates
   - [Update `SOVERSION` if applicable](https://github.com/open-quantum-safe/liboqs/issues/1081)
 - `RELEASE.md` - Update version number, fill in text
