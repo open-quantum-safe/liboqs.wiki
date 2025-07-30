@@ -177,4 +177,4 @@ To compile this example in a POSIX-like environment (UNIX/Linux/cygwin etc.), fi
 $CC -Ibuild/include -Lbuild/lib tests/example_sig.c -o example_sig -loqs
 ````
 
-where `$CC` denotes your compiler of choice.
+where `$CC` denotes your compiler of choice.  If your build of liboqs was configured to use OpenSSL for symmetric cryptography functions, you made need to add `-lssl -lcrypto`.
