@@ -6,7 +6,8 @@ This page highlights our "wishlist" for contributions to liboqs. While issues ex
 
 - Update Falcon once FIPS IPD comes out
 - Update HQC once FIPS IPD comes out
-- Update FrodoKEM to ISO spec
+
+**[Update FrodoKEM to ISO spec](https://github.com/open-quantum-safe/liboqs/issues/2192)**. The current implementation of liboqs in FrodoKEM is based on the NIST Round 3 version. Since then, FrodoKEM has been revised to include a new variant ("salted FrodoKEM"). The updated implementation is available in the [upstream repository](https://github.com/microsoft/PQCrypto-LWEKE). Note that FrodoKEM is imported manually into liboqs, rather than using the copy-from-upstream mechanism.
 
 ## Add new schemes 
 
