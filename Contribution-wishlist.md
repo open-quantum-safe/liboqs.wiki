@@ -25,9 +25,11 @@ This page highlights our "wishlist" for substantial contributions to liboqs. Whi
 
 ## Improve standards-track implementations
 
-- More NIST relevant checking / key validation (e.g., #2060, #2088)
-- Integrate ML-DSA from pq-code-package once available.
-- Support additional ML-DSA options from FIPS 204 (externalMu, prehash, deterministic).
+**Improve support and flexibility for FIPS-required key validation in ML-KEM.** See [https://github.com/open-quantum-safe/liboqs/issues/2060](#2060) and [https://github.com/open-quantum-safe/liboqs/issues/2088](#2088).
+
+**[Integrate ML-DSA from pq-code-package once available](https://github.com/open-quantum-safe/liboqs/issues/2272)**. Once the PQ Code Package's [mldsa-native](https://github.com/pq-code-package/mldsa-native) implementation is ready, replace our ML-DSA implementation with that. A preliminary test of this was done in [https://github.com/open-quantum-safe/liboqs/pull/2222](#2222). 
+
+**[Support additional ML-DSA options from FIPS 204 (externalMu, prehash, deterministic)](https://github.com/open-quantum-safe/liboqs/issues/2254)**.
 
 ## Improved testing
 
