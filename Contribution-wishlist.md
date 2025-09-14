@@ -1,13 +1,14 @@
 _Updated September 14, 205_
 
-This page highlights our "wishlist" for contributions to liboqs. While issues exist for most or all of these desired improvements, it can be difficult to get the big picture from a long list of issues, so this document supplements the issue list with a big picture.
+This page highlights our "wishlist" for substantial contributions to liboqs. While issues exist for most or all of these desired improvements, it can be difficult to get the big picture from a long list of issues, so this document supplements the issue list with a big picture. Contributors interested in taking leadership on one of these issues would be very welcome, and are encouraged to discuss the topic on the relevant issues to get advice on getting started.
 
 ## Update algorithm versions
 
-- Update Falcon once FIPS IPD comes out
-- Update HQC once FIPS IPD comes out
-
 **[Update FrodoKEM to ISO spec](https://github.com/open-quantum-safe/liboqs/issues/2192)**. The current implementation of liboqs in FrodoKEM is based on the NIST Round 3 version. Since then, FrodoKEM has been revised to include a new variant ("salted FrodoKEM"). The updated implementation is available in the [upstream repository](https://github.com/microsoft/PQCrypto-LWEKE). Note that FrodoKEM is imported manually into liboqs, rather than using the copy-from-upstream mechanism.
+
+**[Update Falcon once FIPS IPD comes out](https://github.com/open-quantum-safe/liboqs/issues/2271)**. Once the FIPS initial public draft for Falcon/FN-DSA is available, liboqs should be updated to implement that.
+
+**[Update HQC once FIPS IPD comes out](https://github.com/open-quantum-safe/liboqs/issues/2270)**. Once the FIPS initial public draft for HQC is available, liboqs should be updated to implement that.
 
 ## Add new schemes 
 
