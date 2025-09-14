@@ -12,7 +12,16 @@ This page highlights our "wishlist" for substantial contributions to liboqs. Whi
 
 ## Add new schemes 
 
-- Solicit more schemes from NIST signature on-ramp round 2
+**[Solicit more schemes from NIST signature on-ramp round 2](https://github.com/open-quantum-safe/liboqs/issues/2098)**. 
+
+- In progress:
+  - [SQIsign](https://github.com/open-quantum-safe/liboqs/pull/2174)
+- Issue opened:
+  - [FAEST](https://github.com/open-quantum-safe/liboqs/issues/2101)
+- Known interest:
+  - SDitH (by @pablo-gf)
+- To be addressed:
+  - LESS, HAWK, Mirath, MQOM, PERK, RYDE, and QR-UOV (not to be confused with UOV)
 
 ## Improve standards-track implementations
 
