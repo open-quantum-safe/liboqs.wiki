@@ -33,7 +33,10 @@ This page highlights our "wishlist" for substantial contributions to liboqs. Whi
 
 ## Improved testing
 
-- Improve constant-time detection tooling (such as in the LF mentorship).
+**Improve constant-time code and detection tooling**. Multiple angles to this:
+- [Extend constant-time testing to cover more configurations](https://github.com/open-quantum-safe/liboqs/issues/1807)
+- Enable data-independent timing features on available on platforms, such as in [Apple Silicon](https://github.com/open-quantum-safe/liboqs/issues/1788). 
+- Some of this work is the focus of a [Linux Foundation mentorship in the Open Quantum Safe project](https://mentorship.lfx.linuxfoundation.org/project/aad7822e-9ae8-402d-aeb0-2663a6bd8039).
 
 ## Better development workflow
 
