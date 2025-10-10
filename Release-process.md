@@ -21,8 +21,8 @@ Running the script to include upstream algorithm code should not result in any c
 Most notably, constant time tests need to be executed locally without skipping any algorithms (as is done to allow CCI task `weekly` to pass), i.e., run `python3 -m pytest --verbose --numprocesses=auto tests/test_constant_time.py` after building `liboqs` via `cmake -GNinja -DOQS_DIST_BUILD=OFF -DOQS_OPT_TARGET=haswell -DCMAKE_BUILD_TYPE=Debug -DOQS_ENABLE_TEST_CONSTANT_TIME=ON ..` and `cmake -GNinja -DOQS_DIST_BUILD=OFF -DOQS_OPT_TARGET=generic -DCMAKE_BUILD_TYPE=Debug -DOQS_ENABLE_TEST_CONSTANT_TIME=ON ..`.
 
 ## Performance 
-
-To ascertain that no performance regressions have crept in, running the script `noregress.sh` in the `scripts` folder is recommended on an RC. It needs to be passed as parameter the tag of the previous release and run on the different platforms supported (`x86_64`, `aarch64`). Further optional parameters permit defining `cmake` [build parameters](https://github.com/open-quantum-safe/liboqs/wiki/Customizing-liboqs) and setting a platform-specific build command to check different configurations. The output needs to be reviewed as to whether unacceptable or unexplicable deviations (beyond deemed acceptable 15%) have occurred.
+`noregress.sh` script has been deprecated in favor of GitHub Actions [KEM benchmark](https://github.com/open-quantum-safe/liboqs/actions/workflows/kem-bench.yml) and [SIG benchmark](https://github.com/open-quantum-safe/liboqs/actions/workflows/sig-bench.yml).
+They can be triggered manually on a specified branch and will automatically test for performance regression.
 
 # Subprojects
 
@@ -34,10 +34,6 @@ For subproject [`oqs-provider`](https://github.com/open-quantum-safe/oqs-provide
 
 Dockerfiles contain hard-coded OQS version numbers that need updating upon release to avoid them falling out of step with progress.
 Furthermore, upon build, Docker images resulting from the build in `oqs-demos` should be tagged to the same version number as `liboqs` as and when they have been built and deployed by the CCI automation. Sample command: `docker tag openquantumsafe/curl:latest openquantumsafe/curl:0.5`. The binary image of chromium has to be built in a bespoke ubuntu image with all prerequisites [as documented](https://github.com/open-quantum-safe/oqs-demos/tree/main/chromium). Be sure to set [-DOQS_DIST_BUILD=ON](https://github.com/open-quantum-safe/liboqs/wiki/Customizing-liboqs#oqs_dist_build) to execute the resultant binary on any CPU. There presently is no docker-based build infrastructure available to generate and test-run this binary.
-
-## profiling
-
-The benchmarking image is [presently not automatically built](https://github.com/open-quantum-safe/openssl/blob/9e342427ead2945c7a757e8497d3d1cb7ae6d578/.circleci/config.yml#L135-L143) at each merge to (OQS-OpenSSL or liboqs) main, so the build task [in oqs-profiling](https://github.com/open-quantum-safe/profiling) should be manually triggered, e.g., by a version bump in the project's README, if a new `liboqs` release has been done.
 
 # Interop test server
 
