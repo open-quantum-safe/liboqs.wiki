@@ -30,6 +30,18 @@ They can be triggered manually on a specified branch and will automatically test
 
 For subproject [`oqs-provider`](https://github.com/open-quantum-safe/oqs-provider), a specific [release-test](https://github.com/open-quantum-safe/oqs-provider/blob/main/scripts/release-test.sh) script should be run on a suitably powerful (many-core) machine: It enables _all_ algorithm combinations and tests those. This test will run automatically in CI once a release candidate is tagged. The CI workflow will run using the `liboqs` release candidate tag and `oqs-provider` branch (or tag) `<liboqs RC tag>-tracker`. If the latter does not exist, the `main` branch of `oqs-provider` will be used instead. For example, if the `liboqs` release candidate tag is `0.9.3-rc1`, the CI workflow will attempt to build `liboqs` from the tag `0.9.3-rc1` and `oqs-provider` from the branch (or tag) `0.9.3-rc1-tracker`. Before publishing the `liboqs` release candidate tag, it is recommended to create an appropriate `-tracker` branch, which can then be converted into an `oqs-provider` release candidate if so desired.
 
+```bash
+# example commands to run `oqs-provider`'s release tests in a non-CI environment
+git clone https://github.com/open-quantum-safe/oqs-provider
+cd oqs-provider
+export LIBOQS_BRANCH="gyx-0.15.0-release-notes"
+export OPENSSL_BRANCH="openssl-3.2.2"
+git clone git@github.com:open-quantum-safe/liboqs.git --single-branch --branch $LIBOQS_BRANCH --depth 1
+# set up Python environment, such as with pyenv + venv
+pip install --upgrade pip wheel setuptools pytest pytest-xdist psutil jinja2
+./scripts/release-test.sh
+```
+
 ## oqs-demos
 
 Dockerfiles contain hard-coded OQS version numbers that need updating upon release to avoid them falling out of step with progress.
