@@ -34,7 +34,7 @@ For subproject [`oqs-provider`](https://github.com/open-quantum-safe/oqs-provide
 # example commands to run `oqs-provider`'s release tests in a non-CI environment
 git clone https://github.com/open-quantum-safe/oqs-provider
 cd oqs-provider
-export LIBOQS_BRANCH="gyx-0.15.0-release-notes"
+export LIBOQS_BRANCH="x.y.z-rc-branch"
 export OPENSSL_BRANCH="openssl-3.2.2"
 git clone git@github.com:open-quantum-safe/liboqs.git --single-branch --branch $LIBOQS_BRANCH --depth 1
 # set up Python environment, such as with pyenv + venv
