@@ -38,7 +38,7 @@ export LIBOQS_BRANCH="x.y.z-rc-branch"
 export OPENSSL_BRANCH="openssl-3.2.2"
 git clone git@github.com:open-quantum-safe/liboqs.git --single-branch --branch $LIBOQS_BRANCH --depth 1
 # set up Python environment, such as with pyenv + venv
-pip install --upgrade pip wheel setuptools pytest pytest-xdist psutil jinja2
+pip install --upgrade pip wheel setuptools pytest pytest-xdist psutil jinja2 PyYAML tabulate
 ./scripts/release-test.sh
 ```
 
