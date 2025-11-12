@@ -10,6 +10,16 @@ The following files are to be updated
 - `RELEASE.md` - Update version number, fill in text
 - `SECURITY.md` - Update support level, latest security status
 
+Sanity check for version number:
+
+```bash
+# from $LIBOQS_DIR
+mkdir build
+cmake -Bbuild .
+grep "#define OQS_VERSION_TEXT" build/include/oqs/oqsconfig.h
+# check the version text displays the intended version
+```
+
 # Additional tests
 
 ## Idempotence of copy_from_upstream
